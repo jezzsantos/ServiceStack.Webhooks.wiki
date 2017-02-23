@@ -10,15 +10,20 @@ Webhooks are a good example of pub/sub architectures, where the consumers of the
 
 In this project, we are basing the subscription model of webhooks on that defined by [GitHub Webhooks](https://developer.github.com/v3/orgs/hooks/#create-a-hook).
 
-In this project, we are going to provide an API that stores subscriptions in a built-in 'Webhooks' service that will be hosted your service (the one that registers the `WebhookFeature` plugin.
+In this project, we are going to provide an API that stores subscriptions in a built-in 'Webhooks' service that will be hosted your service (the one that registers the `WebhookFeature` plugin. This service will allow users of your service to create, list, update and delete subscriptions to events that your services raises.
 
-In this project, the `IWebhook.Notify<TDto>(string name, TDto data)` singleton, will publish the event to central store (i.e. DB, queue, etc), and a `IWebhookRelay.NotifySubscribers()` will relay all stored events to all registered subscribers. 
+In this project, the `IWebhookPublisher` singleton, will publish an event (`IWebhookPublisher.Publish<TDto>(string event, TDto data)`) to a central store (i.e. DB, queue, etc), and a `IWebhookRelay.NotifySubscribers()` will relay the stored event to all registered subscribers at that time. 
 
-There are several points of extensibility in this architecture:
+The publisher and the relay are likely to be (depending on how you configure the `WebhookFeature` decoupled from each other, and in some cases run in different networks/clouds etc.
 
-* How and where to store subscriptions (i.e DB, Memory, File, etc) in `IWebhookSubscriptionStore`
-* How and where to store published events (i.e. DB, queue, cloud function) in `IWebhookEventStore`
-* How to relay events to subscribers (i.e. Cloud function, in-process function, worker role, scheduled process etc.) in `IWebhookRelay`
+### Extensibility
+
+There are several points of extensibility in this implementation:
+
+* How and where to store subscriptions (i.e DB, Memory, etc) in the configured `IWebhookSubscriptionStore`
+ Component
+* How and where to store published events (i.e. DB, queue, cloud function) in the configured  `IWebhookEventStore` Component
+* How to relay events to subscribers (i.e. In a Cloud function, in-process function, worker role, scheduled process etc.) in the configured `IWebhookRelay` Component
 
 In this project, there can be several nuget packages that need to deliver each of these components depending on the architecture of your service. 
 

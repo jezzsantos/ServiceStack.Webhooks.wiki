@@ -6,6 +6,8 @@ In general, Webhooks are a common asynchronous means today for listening to key 
 
 Webhooks are a good example of pub/sub architectures, where the consumers of the events are decoupled from the producer of the events.
 
+## How Will Webhooks be Implemented?
+
 In this project, we are basing the subscription model of webhooks on that defined by [GitHub Webhooks](https://developer.github.com/webhooks/).
 
 In this project, we are going to provide an API that stores subscriptions in a built-in 'Webhooks' service that will be hosted your service (the one that registers the `WebhookFeature` plugin.

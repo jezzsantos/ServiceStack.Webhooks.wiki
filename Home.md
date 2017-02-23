@@ -10,7 +10,20 @@ Webhooks are a good example of pub/sub architectures, where the consumers of the
 
 In this project, we are basing the subscription model of webhooks on that defined by [GitHub Webhooks](https://developer.github.com/v3/orgs/hooks/#create-a-hook).
 
-In this project, we are going to provide an API that stores subscriptions in a built-in 'Webhooks' service that will be hosted your service (the one that registers the `WebhookFeature` plugin. This service will allow users of your service to create, list, update and delete subscriptions to events that your services raises.
+In this project, you will add webhooks to your ServiceStack project, by registering the `[WebHookFeature](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/WebhookFeature.cs)` in your AppHost.cs
+
+```
+public override void Configure(Container container)
+{
+    Plugins.Add(new WebhookFeature
+    {
+...your configuration
+    });
+}
+
+```
+
+In this project, we are going to provide an API that stores subscriptions in a built-in 'Webhooks' service that will be hosted your service (the one that registers the `WebhookFeature` plugin). That service will allow users of your API to create, list, update and delete subscriptions to events that your service raises.
 
 In this project, the `IWebhookPublisher` singleton, will publish an event (`IWebhookPublisher.Publish<TDto>(string event, TDto data)`) to a central store (i.e. DB, queue, etc), and a `IWebhookRelay.NotifySubscribers()` will relay the stored event to all registered subscribers at that time. 
 

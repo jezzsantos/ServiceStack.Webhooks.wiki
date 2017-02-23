@@ -10,7 +10,7 @@ Webhooks are a good example of pub/sub architectures, where the consumers of the
 
 In this project, we are basing the subscription model of webhooks on that defined by [GitHub Webhooks](https://developer.github.com/v3/orgs/hooks/#create-a-hook).
 
-In this project, you will add webhooks to your ServiceStack project, by registering the `[WebHookFeature](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/WebhookFeature.cs)` in your AppHost.cs
+In this project, you will add webhooks to your ServiceStack project, by registering the `WebhookFeature` in your AppHost.cs
 
 ```
 public override void Configure(Container container)
@@ -23,7 +23,7 @@ public override void Configure(Container container)
 
 ```
 
-In this project, we are going to provide an API that stores subscriptions in a built-in 'Webhooks' service that will be hosted your service (the one that registers the `WebhookFeature` plugin). That service will allow users of your API to create, list, update and delete subscriptions to events that your service raises.
+In this project, we are going to provide an API that stores subscriptions in a built-in 'Webhooks' service that will be hosted your service (the one that registers the [WebHookFeature](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/WebhookFeature.cs) plugin). That service will allow users of your API to create, list, update and delete subscriptions to events that your service raises.
 
 In this project, the `IWebhookPublisher` singleton, will publish an event (`IWebhookPublisher.Publish<TDto>(string event, TDto data)`) to a central store (i.e. DB, queue, etc), and a `IWebhookRelay.NotifySubscribers()` will relay the stored event to all registered subscribers at that time. 
 
@@ -44,4 +44,4 @@ In this project, there can be (depending on the community contribution) several 
 
 * The nuget package 'Servicestack.Webhooks' will provide the `WebhookFeature` and subscription service, and `IWebhook` implementation. It may also provide an in-process `InProcWebhookRelay` for relaying events from the service that raised them (stored in Memory/DB).
 * The nuget package 'Servicestack.Webhooks.Interfaces' (included in all other packages) will provide all the definitions of all the services and key DTO's involved in all layers of the architecture.
-* The nuget package 'Servicestack.Webhooks.Azure' (for example) would provide `IWebhookEventStore` as an Azure queue, and a `QueueWebhookRelay` For relaying queued events to subscribers 
+* The nuget package 'Servicestack.Webhooks.Azure' (for example) would provide `IWebhookEventStore` as an Azure queue, and a `AzureQueueWebhookRelay` For relaying queued events to subscribers 

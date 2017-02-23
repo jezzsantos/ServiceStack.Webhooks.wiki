@@ -14,9 +14,9 @@ In this project, the `IWebhook.Notify<TDto>(string name, TDto data)` singleton, 
 
 There are several points of extensibility in this architecture:
 
-* How and where to store subscriptions (i.e DB, Memory, File, etc) 
-* How and where to store published events (i.e. DB, queue, cloud function)
-* How to relay events to subscribers (i.e. Cloud function, in-process function, worker role, scheduled process etc.)
+* How and where to store subscriptions (i.e DB, Memory, File, etc) in `IWebhookSubscriptionStore`
+* How and where to store published events (i.e. DB, queue, cloud function) in `IWebhookEventsStore`
+* How to relay events to subscribers (i.e. Cloud function, in-process function, worker role, scheduled process etc.) in `IWebhookRelay`
 
 In this project, there can be several nuget packages that need to deliver each of these components depending on the architecture of your service. 
 

@@ -24,6 +24,10 @@ In this project, you will add webhooks to your ServiceStack project, by register
 ```
 public override void Configure(Container container)
 {
+    // Register the ValidationFeature and AuthFeature first
+
+    // Register your own IWebhookSubscriptionStore and IWebhookEventSink 
+
     Plugins.Add(new WebhookFeature
     {
 ...your configuration
@@ -32,25 +36,43 @@ public override void Configure(Container container)
 
 ```
 
-In this project, we are going to provide an API that stores subscriptions in a built-in 'Webhooks' service that will be hosted your service (the one that registers the [WebHookFeature](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/WebhookFeature.cs) plugin). That service will allow users of your API to create, list, update and delete subscriptions to events that your service raises.
+In most cases (for any production system) you are going to need to register your own `IWebhookSubscriptionStore` and `IWebhookEventSink`, since the built-in ones are really only suitable for testing.
 
-In this project, the `IWebhookPublisher` singleton, will publish an event (`IWebhookPublisher.Publish<TDto>(string event, TDto data)`) to a central store (i.e. DB, queue, etc), and a `IWebhookRelay.NotifySubscribers()` will relay the stored event to all registered subscribers at that time. 
+See [Getting-Started] for more details
 
-The publisher and the relay are likely to be (depending on how you configure the `WebhookFeature` decoupled from each other, and in some cases run in different networks/clouds etc.
+# What does the WebhookFeature do?
 
-### Extensibility
+The [`WebHookFeature`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/WebhookFeature.cs) installs the following things into your service:
+1. A singleton `IWebhooks` service that you can use in your services to raise events as they happen, using the `Publish<TDto>(string eventName, TDto data)`.
+2. A full `SubscriptionsService` service that provides all the operations for your subscribers to manage their own webhooks.
 
-There are several points of extensibility in this implementation:
+# How can I extend the WebhookFeature to suit my architecture?
 
-* How and where to store subscriptions (i.e DB, Memory, etc) in the configured `IWebhookSubscriptionStore`
- Component
-* How and where to store published events (i.e. DB, queue, cloud function) in the configured  `IWebhookEventStore` Component
-* How to relay events to subscribers (i.e. In a Cloud function, in-process function, worker role, scheduled process etc.) in the configured `IWebhookRelay` Component
+There are several points of extensibility in the `WebhookFeature`:
 
-### Installation
+## Subscription Service
 
-In this project, there can be (depending on the community contribution) several nuget packages that need to deliver each of these components depending on the architecture requirements of your service. 
+By default, the built-in [`SubscriptionService`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/SubscriptionService.cs) is secured like all other services in your ServiceStack AppHost (using the `AuthFeature`), and it uses role-based authorization to secure the various operations.
 
-* The nuget package 'Servicestack.Webhooks' will provide the `WebhookFeature` and subscription service, and `IWebhook` implementation. It may also provide an in-process `InProcWebhookRelay` for relaying events from the service that raised them (stored in Memory/DB).
-* The nuget package 'Servicestack.Webhooks.Interfaces' (included in all other packages) will provide all the definitions of all the services and key DTO's involved in all layers of the architecture.
-* The nuget package 'Servicestack.Webhooks.Azure' (for example) would provide `IWebhookEventStore` as an Azure queue, and a `AzureQueueWebhookRelay` For relaying queued events to subscribers 
+You can, if you choose customize the roles these operations require.
+
+See [Subscription-Service] for more details
+
+## Subscription Store
+
+By default, the built-in [`MemoryWebhookSubscriptionStore`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/MemoryWebhookSubscriptionStore.cs) uses an `MemoryCacheClient` store for storing subscriptions.
+
+You **should** register a different `IWebhookSubscriptionStore` that will persist subscriptions to some permanent (and perhaps distributed) store in your architecture.
+These stores are typically provided by extensions to the `ServiceStack.Webhooks` framework such as those listed in: [Plugins]
+
+**WARNING:** The `MemoryWebhookSubscriptionStore` is not designed for use in production systems. If you do NOT register your own `IWebhookSubscriptionStore` your subscriptions will be lost when your AppHost restarts!
+
+## Event Sink
+
+By default, the built-in [`AppHostWebhookEventSink`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/AppHostWebhookEventSink.cs) will relay events to all subscribers in the same thread that called `IWebhooks.Publish<TDto>()`.
+
+You **should** register a different `IWebhookEventSink` that will decouple the raising of events from the relays of events to subscribers, using appropriate components in your architecture. (i.e. muti-threading, queues, async hooks etc.)
+
+These kinds of sinks are typically provided by extensions to the `ServiceStack.Webhooks` framework such as those listed in: [Plugins]
+
+**WARNING:** The `AppHostWebhookEventSink` is not designed for use in production systems. If you do NOT register your own `IWebhookEventSink` your services will suffer unacceptable performance penalties. 

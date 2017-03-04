@@ -45,7 +45,7 @@ public override void Configure(Container container)
 
 **WARNING:** In any production system you are going to need to register your own `IWebhookSubscriptionStore` and `IWebhookEventSink`, since the built-in ones are really only designed for getting up and running quickly, and for testing.
 
-See [[Getting-Started]] for more details
+See [[Getting Started]] for more details
 
 # What does the WebhookFeature do?
 
@@ -71,7 +71,7 @@ By default, the built-in [`SubscriptionService`](https://github.com/jezzsantos/S
 
 You can, if you choose customize the roles these operations require.
 
-See [[Subscription-Service]] for more details on how to customize it.
+See [[Subscription Service]] for more details on how to customize it.
 
 ## Subscription Store
 

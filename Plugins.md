@@ -1,2 +1,2 @@
-These are the known 'Plugins' to the `SericeStack.Webhooks` framework:
+These are the known 'Plugins' to the `ServiceStack.Webhooks` framework:
 * [ServiceStack.Webhooks.Azure](https://github.com/jezzsantos/ServiceStack.Webhooks.Azure) that uses Azure storage for storing subscriptions, and Azure Queues to delivering events to subscribers.

@@ -2,15 +2,24 @@
 
 ## How Do Webhooks Work?
 
-In general, Webhooks are a common asynchronous means today for listening to key 'events' raised by online systems, typically over HTTPS. The idea is simple, register a callback URL to call when an event is raised, and the system will POST you something to that URL when the event is raised. You register the callback URL with the system, and you typically select the event type (which implies a specific DTO of the event). And then you sit back and wait to be called.
+In general, Webhooks are a common asynchronous means today for listening to key 'events' raised by online systems, typically over HTTPS. 
 
-Webhooks are a good example of pub/sub architectures, where the consumers of the events are decoupled from the producer of the events.
+The idea is simple: 
+1. Register a callback URL to be called when an "event" of a certain type is going to be raised, and the system will POST you notification of that event (along with any data describing that event) to that callback URL when the event is raised. 
+2. You first need to register the callback URL with the system for a specific event (which implies a specific DTO of the event data). 
+3. Sit back and wait to be called at your callback URL.
 
-## How Will Webhooks be Implemented?
+Under the covers, Webhooks are a good example of pub/sub architectures, where the consumers of the events are (typically) decoupled  from the producer of the events.
+
+## How will ServiceStack.Webhooks be implemented?
 
 In this project, we are basing the subscription model of webhooks on that defined by [GitHub Webhooks](https://developer.github.com/v3/orgs/hooks/#create-a-hook).
 
-In this project, you will add webhooks to your ServiceStack project, by registering the `WebhookFeature` in your AppHost.cs
+Which defines the schema and wire representations of subscriptions and published events.
+
+## How do I wire-up ServiceStack.Webhooks to my services?
+
+In this project, you will add webhooks to your ServiceStack project, by registering (and customizing) the `WebhookFeature` in your AppHost.cs
 
 ```
 public override void Configure(Container container)

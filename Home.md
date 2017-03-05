@@ -21,7 +21,7 @@ Which, defines the subscription service interface, and the wire representations 
 * [Subscription Service Definition](https://developer.github.com/v3/orgs/hooks/) (except ping)
 * [Event Payloads](https://developer.github.com/webhooks/#payloads)
 
-The `WebhookFeature` will be a ServiceStack Plugin that installs the following:
+The `WebhookFeature` will be a [ServiceStack Plugin](http://docs.servicestack.net/plugins) that installs the following:
 
 1. A fully implemented and secured `SubscriptionService`, that allows any subscriber to register a webhook to any event raised by any service (in the same AppHost).
 2. A singleton service `IWebhooks` that will be used to raise any event from anywhere in any service in the AppHost.
@@ -41,6 +41,25 @@ public override void Configure(Container container)
     Plugins.Add(new ValidationFeature());
     Plugins.Add(new AuthFeature(...));
 
+    Plugins.Add(new WebhookFeature
+    {
+        .. any customization for your environment
+    });
+}
+
+```
+
+The `WebhookFeature` comes with a built-in `IWebhookSubscriptionStore` and a built-in `IWebhookEventSink` that you can use to get up an running quickly.
+
+**WARNING:** In any production environment you are going to need to register a `IWebhookSubscriptionStore` and `IWebhookEventSink` that suits your architecture, since the built-in ones are really only designed for getting up and running quickly, and for testing.
+
+```
+public override void Configure(Container container)
+{
+    // Register the ValidationFeature and AuthFeature first
+    Plugins.Add(new ValidationFeature());
+    Plugins.Add(new AuthFeature(...));
+
     // Register your own IWebhookSubscriptionStore and IWebhookEventSink
     container.Register<IWebhookSubscriptionStore>(new MyDbSubscriptionStore());
     container.Register<IWebhookEventSink>(new MyAsyncEventSink());
@@ -52,8 +71,6 @@ public override void Configure(Container container)
 }
 
 ```
-
-**WARNING:** In any production system you are going to need to register a `IWebhookSubscriptionStore` and `IWebhookEventSink`, since the built-in ones are really only designed for getting up and running quickly, and for testing.
 
 See [[Getting Started]] for more details
 

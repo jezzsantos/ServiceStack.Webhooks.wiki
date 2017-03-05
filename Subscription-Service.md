@@ -52,7 +52,7 @@ public override void Configure(Container container)
 }
 ```
 
-# Security
+## Security
 
 By default, the subscription service is secured by role-based access. And this is activated if you already have the `AuthFeature` plugin added in your AppHost.
 
@@ -87,7 +87,7 @@ public override void Configure(Container container)
 
 Note: You can even set the `SubscriptionAccessRoles` or `SubscriptionSearchRoles` to null if you don't want to use role-based access to secure those operations.
 
-### Subscription Store
+## Subscription Store
 
 Subscriptions for webhooks need to be stored (in a `IWebhookSubscriptionStore`), once a user of your service subscribes to a webhook (using the API: `POST /webhooks/subscriptions`)
 

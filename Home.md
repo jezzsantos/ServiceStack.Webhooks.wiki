@@ -50,6 +50,7 @@ See [[Getting Started]] for more details
 # What does the WebhookFeature do?
 
 The [`WebHookFeature`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/WebhookFeature.cs) installs the following things into your service:
+
 1. A singleton [`IWebhooks`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/IWebhooks.cs) service that you can use in your services to raise events as they happen, using the `Publish<TDto>(string eventName, TDto data)`.
 2. A full [`SubscriptionsService`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/ServiceInterface/SubscriptionService.cs) service that provides all the operations for your subscribers to manage their own webhook registrations.
 

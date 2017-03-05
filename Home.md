@@ -72,11 +72,13 @@ See [[Getting Started]] for more details
 
 There are several points of extensibility in the `WebhookFeature`, and each may support their own customization:
 
-## WebhookFeature
+## Subscription Service
 
 By default the [`WebHookFeature`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/WebhookFeature.cs) registers and configures the [`SubscriptionService`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/SubscriptionService.cs) to provide an API for subscribers to manage their webhooks.
 
 You can choose to turn this service off, and ship your own, and you can also configure the authorization roles that secure it.
+
+See [[Subscription Service]] for more details on how to customize it
 
 ## Subscription Store
 

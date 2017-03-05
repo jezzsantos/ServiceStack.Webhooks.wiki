@@ -51,6 +51,8 @@ public override void Configure(Container container)
 
 The `WebhookFeature` comes with a built-in `IWebhookSubscriptionStore` and a built-in `IWebhookEventSink` that you can use to get up an running quickly.
 
+![](https://raw.githubusercontent.com/jezzsantos/ServiceStack.Webhooks/master/docs/images/Webhooks.Default.PNG)
+
 **WARNING:** In any production environment you are going to need to register a `IWebhookSubscriptionStore` and `IWebhookEventSink` that suits your architecture, since the built-in ones are really only designed for getting up and running quickly, and for testing.
 
 ```

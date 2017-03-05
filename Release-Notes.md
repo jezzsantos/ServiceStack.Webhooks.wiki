@@ -1,0 +1,35 @@
+# 1.3.0 (04/03/2017)
+
+Marks the first release after splitting '[ServiceStack.Webhooks.Azure](https://github.com/jezzsantos/ServiceStack.Webhooks.Azure)' package from the core package [ServiceStack.Webhooks](https://github.com/jezzsantos/ServiceStack.Webhooks), as two independent github repos.
+
+# 1.2.0 (03/03/2017)
+
+# Improvements
+
+* Allowed for configuring null for roles in role-based access of the SubscriptionService
+* Added end-to-end verification tests for Azure WorkerRole (in local emulator)
+
+## Breaking changes 
+
+* Changed from IWebhookEventSink.Write<TDto>(string eventName, TDto data);  to IWebhookEventSink.Write(string eventName, Dictionary<string,string> data) for describing events.
+
+# 1.1.0 (02/03/2017)
+
+First release version of the framework. We chose 1.1.0 because we had foolishly used up 1.0.1 with a pre-release ersion on Nuget. So we had to by pass that series.
+
+## Improvements
+
+* Added Azure WorkerRole base classes and polling queue processor patterns.
+* Added dynamic AuthN and AuthZ to SubscriptionService (if the AuthFeature is detected)
+* Created the 'AppHostWebhookEventSink' and configured it as the default 'IWebhookEventSink'
+* Updated docs
+
+# 0.0.2 (Pre-Release) (28/02/2017)
+
+Reverted to v0.0.2 to signal a pre-release version, which now supersedes all previous versions (1.0.1 and 1.0.2) which were removed from nuget.org. 
+
+## Improvements
+
+* Established logging pattern, and added logging of key activities throughout framework
+
+(Project began: 17/02/2017 @ version 1.0.0)

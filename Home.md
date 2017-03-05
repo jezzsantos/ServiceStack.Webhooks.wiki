@@ -44,7 +44,7 @@ WARNING: The `AppHostWebhookEventSink` can work well in testing, but it is going
 
 ## How do I wire-up ServiceStack.Webhooks to my services?
 
-In this project, you will add webhooks to your ServiceStack project, by registering (and customizing) the `WebhookFeature` in your AppHost.cs
+You add webhooks to your ServiceStack project by simply registering (and customizing) the `WebhookFeature` in your AppHost.cs.
 
 ```
 public override void Configure(Container container)
@@ -65,7 +65,7 @@ public override void Configure(Container container)
 
 ```
 
-**WARNING:** In any production system you are going to need to register your own `IWebhookSubscriptionStore` and `IWebhookEventSink`, since the built-in ones are really only designed for getting up and running quickly, and for testing.
+**WARNING:** In any production system you are going to need to register a `IWebhookSubscriptionStore` and `IWebhookEventSink`, since the built-in ones are really only designed for getting up and running quickly, and for testing.
 
 See [[Getting Started]] for more details
 

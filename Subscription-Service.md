@@ -20,8 +20,8 @@ A subscriber creates a subscription by POSTing the following data:
 ```
 POST /webhooks/subscriptions
 {
-    name: "aname",
-    events: ["anevent1", "anevent2"],
+    name: "My Webhook",
+    events: ["hello", "goodbye"],
     config: {
         url: "http://myserver/api/incoming",
         content-type: "application/json",  (optional)

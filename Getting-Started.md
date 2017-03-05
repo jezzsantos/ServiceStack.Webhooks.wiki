@@ -42,8 +42,8 @@ public override void Configure(Container container)
 * Configure a `IWebhookSubscriptionStore` with one that is more appropriate to more persistent storage, like an OrmLiteStore or RedisStore, or a stores subscriptions using a database of your choice. **WARNING:** If you don't do this, and you continue to use the built-in `MemoryWebhookSubscriptionStore` your subscriptions will be lost when your AppHost is restarted.
 * (Optional) Consider configuring a `IWebhookEventSink` with one that introduces some buffering and asynchronicity between raising events and relaying (POSTing) them to registered subscribers, like an Trigger, Queue, Bus-based implementation of your choice. **WARNING:** If you don't do this, and you continue to use the built-in `AppHostWebhookEventSink` your subscribers will be notified in the same thread that you raised the event, which will significantly slow down your services. 
 
-## Subscription Store
+## Subscription Service
 
-You can also customize several things about the Subscription Service.
+You can also customize several things about the 'Subscription Service'.
 
 See [[Subscription Service]] for more details on that.

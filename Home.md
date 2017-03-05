@@ -26,21 +26,9 @@ The `WebhookFeature` will be a ServiceStack Plugin that installs the following:
 1. A fully implemented and secured `SubscriptionService`, that allows any subscriber to register a webhook to any event raised by any service (in the same AppHost).
 2. A singleton service `IWebhooks` that will be used to raise any event from anywhere in any service in the AppHost.
 3. An extensible framework where the developer can plugin selected technologies that fit their service architecture and runtime environment.
+4. Default implementations of the key components in the architecture to support the delivery of events to registered subscribers.
 
 ![](https://raw.githubusercontent.com/jezzsantos/ServiceStack.Webhooks/master/docs/images/Webhooks.Architecture.PNG)
-
-When you register the `WebhookFeature` in your AppHost, it installs the subscriptions API, and the basic components to support raising events.
-
-By default, the `AppHostWebhookEventSink` is used as the event sink.
-
-When events are raised to it, the sink queries the `ISubscriptionsService.Search(eventName)` (in-proc) to fetch all the subscriptions to POST events to. It caches those subscriptions for a TTL (say 60s), to reduce the number of times the query for the same event is made (to avoid chatter as events are raised in your services). Then is dispatches the notification of that event to all registered subscribers (over HTTP). It will retry 3 times before giving up (`EventServiceClient.Post`).
-
-![](https://raw.githubusercontent.com/jezzsantos/ServiceStack.Webhooks/master/docs/images/Webhooks.Default.PNG)
-
-WARNING: The `AppHostWebhookEventSink` can work well in testing, but it is going to slow down your service request times, as it has to notify each of the subscribers, and that network latency is added to the call time of your API (since it is done in-proc and on the same thread as that of the web request that raised the event).
-
-* We recommend only using the `AppHostWebhookEventSink` in testing and non-production systems.
-* We recommend, configuring a `IWebhookEventSink` that scales better with your architecture, and decouples the raising of events from the notifying of subscribers.
 
 ## How do I wire-up ServiceStack.Webhooks to my services?
 
@@ -83,7 +71,7 @@ See [[Subscription Service]] for more details on how to customize it
 
 ## Subscription Store
 
-Subscriptons for webhooks need to be stored (in `IWebhookSubscriptionStore`), once a user of your service subscribes to a webhook (using the API: `POST /webhooks/subscriptions`)
+Subscriptions for webhooks need to be stored (`IWebhookSubscriptionStore`) after a user of your service subscribes to a webhook using the API: `POST /webhooks/subscriptions`.
 
 You specify your own store by registering it in the IOC container. If you specify no store, the default `MemoryWebhookSubscriptionStore` will be used, which is fine for testing, but beware that your subscriptions will be lost whenever your AppHost is restarted.
 
@@ -91,6 +79,16 @@ The [`MemoryWebhookSubscriptionStore`](https://github.com/jezzsantos/ServiceStac
 
 You **should** register a different `IWebhookSubscriptionStore` that will persist subscriptions to some permanent (and perhaps distributed) store in your architecture.
 These stores are typically provided by extensions to the `ServiceStack.Webhooks` framework such as those listed in: [[Plugins]]
+
+```
+public override void Configure(Container container)
+{
+    // Register your own subscription store
+    container.Register<IWebhookSubscriptionStore>(new MyDbSubscriptionStore());
+
+    Plugins.Add(new WebhookFeature();
+}
+```
 
 **WARNING:** The `MemoryWebhookSubscriptionStore` is not designed for use in production systems. If you do NOT register your own `IWebhookSubscriptionStore` your subscriptions will be lost when your AppHost restarts!
 
@@ -108,5 +106,15 @@ The [`AppHostWebhookEventSink`](https://github.com/jezzsantos/ServiceStack.Webho
 You **should** register a different `IWebhookEventSink` that will decouple the raising of events from the relays of events to subscribers, using appropriate components in your architecture. (i.e. muti-threading, queues, async hooks etc.)
 
 These kinds of sinks are typically provided by extensions to the `ServiceStack.Webhooks` framework such as those listed in: [[Plugins]]
+
+```
+public override void Configure(Container container)
+{
+    // Register your own event store
+    container.Register<IWebhookEventSink>(new MyDbEventSink());
+
+    Plugins.Add(new WebhookFeature();
+}
+```
 
 **WARNING:** The `AppHostWebhookEventSink` is not designed for use in production systems. If you do NOT register your own `IWebhookEventSink` your services will suffer unacceptable performance penalties. 

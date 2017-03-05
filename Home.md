@@ -1,6 +1,6 @@
 # Documentation
 
-## How do Webhooks work?
+## What are Webhooks?
 
 In general, Webhooks are a common asynchronous means today for listening to key 'events' raised by online systems, typically over HTTPS. 
 
@@ -11,7 +11,7 @@ The idea is simple:
 
 Under the covers, Webhooks are a good example of pub/sub architectures, where the consumers of the events are (typically) decoupled  from the producer of the events.
 
-## How will ServiceStack.Webhooks be implemented?
+## How will ServiceStack.Webhooks work?
 
 In this project, we are basing the subscription model of webhooks on that defined by [GitHub Webhooks](https://developer.github.com/v3/orgs/hooks).
 

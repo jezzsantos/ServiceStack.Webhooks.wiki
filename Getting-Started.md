@@ -8,15 +8,20 @@ Simply add the `WebhookFeature` in your `AppHost.Configure()` method:
 ```
 public override void Configure(Container container)
 {
-    // Add ValidationFeature and AuthFeature plugins first
+    // Register the ValidationFeature and AuthFeature first
+    Plugins.Add(new ValidationFeature());
+    Plugins.Add(new AuthFeature(...));
 
-    Plugins.Add(new WebhookFeature());
+    Plugins.Add(new WebhookFeature
+    {
+        .. any customization for your environment
+    });
 }
 ```
 
-Note: You must add the `WebhookFeature` _after_ you use either of these plugins:
-* `Plugins.Add(new ValidationFeature();` - this is necessary to validate incoming messages to the `SubscriptionService`
-* `Plugins.Add(new AuthFeature());` - not necessary, unless you want to secure access to the `SubscriptionService`.
+Note: You must add the `WebhookFeature` _after_ you add any of these plugins:
+* `new ValidationFeature()` - this is necessary to validate incoming messages to the `SubscriptionService`
+* `new AuthFeature()` - not necessary unless you want to secure access to the `SubscriptionService`.
 
 # Customizing the WebhookFeature
 
@@ -30,12 +35,18 @@ By default, the following components are installed by the `WebhookFeature` (prim
 ```
 public override void Configure(Container container)
 {
-    // Register your own subscription store
-    container.Register<IWebhookSubscriptionStore>(new MyDbSubscriptionStore());
-    // Register your own event sink
-    container.Register<IWebhookEventSink>(new MyDbEventSink());
+    // Register the ValidationFeature and AuthFeature first
+    Plugins.Add(new ValidationFeature());
+    Plugins.Add(new AuthFeature(...));
 
-    Plugins.Add(new WebhookFeature();
+    // Register your own IWebhookSubscriptionStore and IWebhookEventSink
+    container.Register<IWebhookSubscriptionStore>(new MyDbSubscriptionStore());
+    container.Register<IWebhookEventSink>(new MyAsyncEventSink());
+
+    Plugins.Add(new WebhookFeature
+    {
+        .. any customization for your environment
+    });
 }
 ```
 

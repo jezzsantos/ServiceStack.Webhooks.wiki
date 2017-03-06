@@ -2,8 +2,7 @@ ServiceStack.Webhooks supports the ability to fit within any architecture you ma
 
 ![](https://raw.githubusercontent.com/jezzsantos/ServiceStack.Webhooks/master/docs/images/Webhooks.Architecture.PNG)
 
-It's as simple as providing your own [IWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookEventSink.cs).
-And plugging it into your `WebhookFeature`.
+It's as simple as providing your own [IWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookEventSink.cs)., and plugging it into your `WebhookFeature`.
 
 **WARNING:** The built-in [AppHostWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/AppHostWebhookEventSink.cs) (the one that is used if you don't configure your own) is _extremely_ limited in what it does. It runs in-proc with your service request pipeline and attempts to raise events to _all_ subscribers on the _same_ thread as the thread that raises the event from your service! That means that your service API call is going to sit there while events are delivered to every subscriber (across the network). This is great for functional testing, but rubbish in production environments.
 
@@ -15,9 +14,9 @@ We are hoping people will create their own and open source them for others, but 
 
 Lets see how:
 
-# Installing your own Plugin
+# Installing your own Plugins
 
-This part is easy, once you have your plugin in either a nuget package or referenced the same solution as your ''WebhookFeature'.
+This part is easy, once you have your plugin installed from either a nuget package, or referenced the same solution as your 'WebhookFeature', then just register it in your AppHost:
 
 ```
 public override void Configure(Container container)
@@ -37,25 +36,29 @@ public override void Configure(Container container)
 }
 ```
 
+Sit back, and start raising events from your service! And let your plugin do the work.
+
 # Developing your own Plugin
 
-Before you cut any code, you will need a plan for your new plugin (`IWebhookEventSink`).
-In general the sink plugin is going to need two parts.
+Before you start cutting any code, you will need a plan for your new plugin (`IWebhookEventSink`).
+In general the sink plugin is going to need two parts:
 
-The first part is generally going to need to use some (asynchronous) and reliable, messaging technology that wont fail, and that stores-and-forwards the event for the second part to pick up and deliver to all subscribers.
+The first part (the Sink) is generally going to need to use some (asynchronous) and reliable, messaging technology that won't fail, and that 'stores-and-forwards' the raised event so that the second part (the Relay) can pick up the event and deliver it to all registered subscribers.
 
-There are many ways to do this, but the common ones are using a ServiceBus or Queue as the first part, and having another process do the second part.
+There are many ways to do this, but commonly a ServiceBus or Queue is used as the Sink part, and then another compute service (i.e separate elastic process) performs the Relay part.
 
-You can see an example of that pattern in the [](https://github.com/jezzsantos/ServiceStack.Webhooks.Azure) plugin. But there are others.
+You can see an example of that pattern in the [](https://github.com/jezzsantos/ServiceStack.Webhooks.Azure) plugin. But there are many others even with Azure.
 
-The choice is yours.
+The choice is entirely yours.
 
-Please consider the following in your design:
+However, please consider the following in your design:
 
-* All events that are raised from your service, will be passed (synchronously) from your service code to the configured `ÌWebhookEventSink`. Therefore, you will want to avoid doing too much processing at this point, otherwise calls to your service will suffer that performance penalty every time.
-* You will want whatever process that picks up the events and deliver them to subscribers (the Relay) to do that reliably, otherwise if events are lost subscribers don't get notified, and downstream tool-chains that rely on those webhooks won't be executed. Not a fabulous user experience for your subscribers.
-* The component that you choose to 'relay' events to subscribers, is likely to implement some kind of timeout and some kind of retry mechanism, since you don't want to assume that subscribers enpoints are always online all the time, and that their subscription configuration is necessarily valid at the time of delivery. And just quietly, a reminder about these [fallicies](https://en.m.wikipedia.org/wiki/Fallacies_of_distributed_computing) 
+* All events that are raised from your service, will be passed (synchronously) from your service code to the configured Sink `ÌWebhookEventSink`. Therefore, you will want to avoid doing too much processing at this point, otherwise calls to your service will suffer that performance penalty every time.
+* You will want whatever other process that picks up the events and delivers them to subscribers (the Relay) to do that reliably, otherwise if events are lost subscribers don't get notified, and downstream tool-chains that rely on those webhooks won't be executed. Not a fabulous user experience for your subscribers.
+* The component that you choose to 'relay' events to subscribers, is likely to be asynchronous, and ideally elastic (scales to demand), and will want to implement some kind of timeout and some kind of retry mechanism, since you don't want to assume that subscribers endpoints are always online all the time, and that their subscription configuration is necessarily valid at the time of delivery. And just quietly, a reminder about these [fallicies](https://en.m.wikipedia.org/wiki/Fallacies_of_distributed_computing) 
 
-Having said all that, there are a bunch of cloud based technologies that do all that worrying for you, all you have to do is learn how to use them, and use them as they are intended to be used.
+Having said all that, there are a bunch of cloud based technologies that do all that kind of stuff for you, all you have to do is learn how to wield them, and use them as they are intended to be used.
 
 Then once you have all that sorted, create your 'IWebhookEventSink', and plug it in as we have shown you above.
+
+(OR, you could persuade someone else to create your plugin for you to enjoy!)

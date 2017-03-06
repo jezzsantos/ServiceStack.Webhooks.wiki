@@ -4,9 +4,11 @@ ServiceStack.Webhooks supports the ability to fit within any architecture you ma
 
 It's as simple as providing your own [IWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookEventSink.cs) and [IWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookSubscriptionStore.cs), and plugging it into your `WebhookFeature`.
 
-There is not much to be said about the 'IWebhookSubscriptionStore' it relatively straightforward to create an adapter to a store of your choice. 
+There is not much to be said about creating your own 'IWebhookSubscriptionStore' it relatively straightforward to create an adapter to a store of your choice. It just has a simple CRUD-like interface that you'll implement. 
 
 **WARNING:** About the built-in [MemoryWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/MemoryWebhookSubscriptionStore.cs) (the one that is used if you don't configure your own) is _extremely_ limited in what it does. It stores subscriber subscriptions in the memory of your service, which are all going to be lost whenever your AppHost restarts. Which is kind of rubbish in production environments. You will probably want to use something that has a little more persistence than that like a database or cache of some kind.
+
+However, creating your own 'ÍWebhookEventSink' is not quite as straightforward. (See below for more details).
 
 **WARNING:** About the built-in [AppHostWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/AppHostWebhookEventSink.cs) (the one that is used if you don't configure your own) is _extremely_ limited in what it does. It runs in-proc with your service request pipeline and attempts to raise events to _all_ subscribers on the _same_ thread as the thread that raises the event from your service! That means that your service API call is going to sit there while events are delivered to every subscriber (across the network). This is great for functional testing, but rubbish in production environments.
 

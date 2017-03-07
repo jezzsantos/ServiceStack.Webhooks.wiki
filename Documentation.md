@@ -1,6 +1,4 @@
-# Documentation
-
-## What are Webhooks?
+# What are Webhooks?
 
 In general, Webhooks are a common asynchronous means today for listening to key 'events' raised by online systems, typically over HTTPS. 
 
@@ -12,7 +10,7 @@ The idea is straightforward:
 
 Under the covers, Webhooks are a good example of pub/sub architectures, where the consumers of the events are (typically) decoupled  from the producer of the events. It is generally an asynchronous eventing system for the web.
 
-## How will ServiceStack.Webhooks work?
+# How will ServiceStack.Webhooks work?
 
 In this project, we are basing the subscription model of webhooks on that defined by [GitHub Webhooks](https://developer.github.com/v3/orgs/hooks).
 
@@ -30,7 +28,7 @@ The `WebhookFeature` will be a [ServiceStack Plugin](http://docs.servicestack.ne
 
 ![](https://raw.githubusercontent.com/jezzsantos/ServiceStack.Webhooks/master/docs/images/Webhooks.Architecture.PNG)
 
-## How do I wire-up ServiceStack.Webhooks to my services?
+# How do I wire-up ServiceStack.Webhooks to my services?
 
 You add webhooks to your ServiceStack project by simply registering (and customizing) the `WebhookFeature` in your AppHost.cs.
 

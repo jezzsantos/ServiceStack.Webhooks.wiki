@@ -54,7 +54,17 @@ Simply:
 
 ### Developing your own EventSink plugin ([IWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookEventSink.cs))
 
-However, creating your own '[IWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookEventSink.cs)' is not quite as straightforward. (See below for more details).
+However, creating your own '[IWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookEventSink.cs)' is **not** quite so straightforward. (See below for more details).
+
+```
+public interface IWebhookEventSink
+    {
+        /// <summary>
+        ///     Writes a new event with data
+        /// </summary>
+        void Write(string eventName, Dictionary<string, string> data);
+    }
+```
 
 **WARNING:** About the built-in [AppHostWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/AppHostWebhookEventSink.cs) (the one that is used if you don't configure your own) is _extremely_ limited in what it does. It runs in-proc with your service request pipeline and attempts to raise events to _all_ subscribers on the _same_ thread as the thread that raises the event from your service! That means that your service API call is going to sit there while events are delivered to every subscriber (across the network). This is great for functional testing, but rubbish in production environments.
 

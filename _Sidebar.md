@@ -1,10 +1,10 @@
-[[Documentation]]
+[[Home]]
 
 1. [[Getting Started]]
 
-    a. [[Subscription-Service]]
+    a. [[Subscription Service]]
 2. [[Plugins]]
 
-    a. [[Building-Your-Own-Plugin]]
+    a. [[Building Your Own Plugin]]
 
-[[Release-Notes]]
+[[Release Notes]]

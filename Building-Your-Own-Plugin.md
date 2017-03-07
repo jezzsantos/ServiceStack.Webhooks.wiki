@@ -6,7 +6,7 @@ It's as simple as providing your own [IWebhookEventSink](https://github.com/jezz
 
 ### Developing your own SubscriptionStore plugin ([IWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookSubscriptionStore.cs)
 
-There is not much to be said about creating your own '[IWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookSubscriptionStore.cs)' it is is straightforward to create an adapter to a data store of your choice. It just has a simple CRUD-like interface that you'll need to implement. 
+There is not much to be said about creating your own '[IWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookSubscriptionStore.cs)' it is very straightforward to create an adapter to a data store of your choice. It just has a simple CRUD-like interface that you'll need to implement. 
 
 ```
 public interface IWebhookSubscriptionStore

@@ -4,18 +4,19 @@ ServiceStack.Webhooks supports the ability to fit within any architecture you ma
 
 It's as simple as providing your own [IWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookEventSink.cs) and [IWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookSubscriptionStore.cs), and plugging it into your `WebhookFeature`.
 
-### IWebhookSubscriptionStore
+### Developing your own SubscriptionStore plugin (IWebhookSubscriptionStore)
 
 There is not much to be said about creating your own 'IWebhookSubscriptionStore' it is relatively straightforward to create an adapter to a store of your choice. It just has a simple CRUD-like interface that you'll implement. 
 
 Simply:
+
 1. Install the nuget package 'Webhooks.Interfaces'. 
 2. Implement the 'IWebhookSubscriptionStore' interface.
 3. See the Installation notes below.
 
 **WARNING:** About the built-in [MemoryWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/MemoryWebhookSubscriptionStore.cs) (the one that is used if you don't configure your own) is _extremely_ limited in what it does. It stores subscriber subscriptions in the memory of your service, which are all going to be lost whenever your AppHost restarts. Which is kind of rubbish in production environments. You will probably want to use something that has a little more persistence than that like a database or cache of some kind.
 
-### IWebhookEventSink
+### Developing your own EventSink plugin (IWebhookEventSink)
 
 However, creating your own 'ÍWebhookEventSink' is not quite as straightforward. (See below for more details).
 
@@ -27,35 +28,7 @@ And that means, you need to get a `ÌWebookEventSink` from somewhere else (See [
 
 We are hoping people will create their own and open source them for others, but if that's not you no problem. Create what you need, plug it in and go.
 
-1. Install the nuget package 'Webhooks.Interfaces'. 
-2. Implement the 'IWebhookEventSink' interface.
-3. See the Installation notes below.
-
-# Installing your own Plugins
-
-This part is easy, once you have your plugin installed from either a nuget package, or referenced the same solution as your 'WebhookFeature', then just register it in your AppHost:
-
-```
-public override void Configure(Container container)
-{
-    // Register the ValidationFeature and AuthFeature first
-    Plugins.Add(new ValidationFeature());
-    Plugins.Add(new AuthFeature(...));
-
-    // Register your own IWebhookSubscriptionStore and IWebhookEventSink
-    container.Register<IWebhookSubscriptionStore>(new YourDbSubscriptionStore());
-    container.Register<IWebhookEventSink>(new YourEventSink());
-
-    Plugins.Add(new WebhookFeature
-    {
-        .. any customization for your environment
-    });
-}
-```
-
-Sit back, and start raising events from your service! And let your plugin do the work.
-
-# Developing your own Plugin
+### Design your sink
 
 Before you start cutting any code, you will need a plan for your new plugin (`IWebhookEventSink`).
 In general the sink plugin is going to need two parts:
@@ -76,6 +49,34 @@ However, please consider the following in your design:
 
 Having said all that, there are a bunch of cloud based technologies that do all that kind of stuff for you, all you have to do is learn how to wield them, and use them as they are intended to be used.
 
-Then once you have all that sorted, create your 'IWebhookEventSink', and plug it in as we have shown you above.
+Then once you have all that sorted, create your 'IWebhookEventSink', and plug it in as we show below.
 
-(OR, you could persuade someone else to create your plugin for you to enjoy!)
+# Implement your sink
+
+1. Install the nuget package 'Webhooks.Interfaces'. 
+2. Implement the 'IWebhookEventSink' interface.
+3. See the Installation notes below.
+
+# Installing your own Plugins
+
+This is the easy part, once you have your plugin installed from either a nuget package, or referenced the same solution as your 'WebhookFeature', then just register it in your AppHost:
+
+```
+public override void Configure(Container container)
+{
+    // Register the ValidationFeature and AuthFeature first
+    Plugins.Add(new ValidationFeature());
+    Plugins.Add(new AuthFeature(...));
+
+    // Register your own IWebhookSubscriptionStore and IWebhookEventSink
+    container.Register<IWebhookSubscriptionStore>(new YourDbSubscriptionStore());
+    container.Register<IWebhookEventSink>(new YourEventSink());
+
+    Plugins.Add(new WebhookFeature
+    {
+        .. any customization for your environment
+    });
+}
+```
+
+Sit back, and start raising events from your service! And let your plugin do the work.

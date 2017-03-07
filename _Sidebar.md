@@ -1,8 +1,10 @@
-1. [[Home]]
-2. [[Getting Started]]
+[[Documentation]]
+
+1. [[Getting Started]]
 
     a. [[Subscription-Service]]
-3. [[Plugins]]
+2. [[Plugins]]
 
     a. [[Building-Your-Own-Plugin]]
-4. [[Release-Notes]]
+
+[[Release-Notes]]

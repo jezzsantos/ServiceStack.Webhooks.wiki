@@ -2,14 +2,14 @@ ServiceStack.Webhooks supports the ability to fit within any architecture you ma
 
 ![](https://raw.githubusercontent.com/jezzsantos/ServiceStack.Webhooks/master/docs/images/Webhooks.Architecture.PNG)
 
-It's as simple as providing your own [IWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookEventSink.cs) and [IWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookSubscriptionStore.cs), and plugging it into your `WebhookFeature`.
+It's as simple as providing your own [IEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IEventSink.cs) and [ISubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/ISubscriptionStore.cs), and plugging it into your `WebhookFeature`.
 
-### Developing your own SubscriptionStore plugin ([IWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookSubscriptionStore.cs)
+### Developing your own SubscriptionStore plugin ([ISubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/ISubscriptionStore.cs)
 
-There is not much to be said about creating your own '[IWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookSubscriptionStore.cs)' it is very straightforward to create an adapter to a data store of your choice. It just has a simple CRUD-like interface that you'll need to implement. 
+There is not much to be said about creating your own '[ISubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/ISubscriptionStore.cs)' it is very straightforward to create an adapter to a data store of your choice. It just has a simple CRUD-like interface that you'll need to implement. 
 
 ```
-public interface IWebhookSubscriptionStore
+public interface ISubscriptionStore
     {
         /// <summary>
         ///     Returns the identity of the added subscription
@@ -47,17 +47,17 @@ public interface IWebhookSubscriptionStore
 Simply:
 
 1. Install the nuget package 'Webhooks.Interfaces'. 
-2. Implement the 'IWebhookSubscriptionStore' interface.
+2. Implement the 'ISubscriptionStore' interface.
 3. See the Installation notes below.
 
-**WARNING:** About the built-in [MemoryWebhookSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/MemoryWebhookSubscriptionStore.cs) (the one that is used if you don't configure your own) is _extremely_ limited in what it does. It stores subscriber subscriptions in the memory of your service, which are all going to be lost whenever your AppHost restarts. Which is kind of rubbish in production environments. You will probably want to use something that has a little more persistence than that like a database or cache of some kind.
+**WARNING:** About the built-in [MemorySubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/MemorySubscriptionStore.cs) (the one that is used if you don't configure your own) is _extremely_ limited in what it does. It stores subscriber subscriptions in the memory of your service, which are all going to be lost whenever your AppHost restarts. Which is kind of rubbish in production environments. You will probably want to use something that has a little more persistence than that like a database or cache of some kind.
 
-### Developing your own EventSink plugin ([IWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookEventSink.cs))
+### Developing your own EventSink plugin ([IEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IEventSink.cs))
 
-However, creating your own '[IWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IWebhookEventSink.cs)' is **not** quite so straightforward. (See below for more details).
+However, creating your own '[IEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IEventSink.cs)' is **not** quite so straightforward. (See below for more details).
 
 ```
-public interface IWebhookEventSink
+public interface IEventSink
     {
         /// <summary>
         ///     Writes a new event with data
@@ -76,7 +76,7 @@ We are hoping people will create their own and open source them for others, but 
 
 ### Design your sink
 
-Before you start cutting any code, you will need a plan for your new plugin (`IWebhookEventSink`).
+Before you start cutting any code, you will need a plan for your new plugin (`IEventSink`).
 In general the sink plugin is going to need two parts:
 
 The first part (the Sink) is generally going to need to use some (asynchronous) and reliable, messaging technology that won't fail, and that 'stores-and-forwards' the raised event so that the second part (the Relay) can pick up the event and deliver it to all registered subscribers.
@@ -95,12 +95,12 @@ However, please consider the following in your design:
 
 Having said all that, there are a bunch of cloud based technologies that do all that kind of stuff for you, all you have to do is learn how to wield them, and use them as they are intended to be used.
 
-Then once you have all that sorted, create your 'IWebhookEventSink', and plug it in as we show below.
+Then once you have all that sorted, create your 'IEventSink', and plug it in as we show below.
 
 # Implement your sink
 
 1. Install the nuget package 'Webhooks.Interfaces'. 
-2. Implement the 'IWebhookEventSink' interface.
+2. Implement the 'IEventSink' interface.
 3. See the Installation notes below.
 
 # Installing your own Plugins
@@ -114,9 +114,9 @@ public override void Configure(Container container)
     Plugins.Add(new ValidationFeature());
     Plugins.Add(new AuthFeature(...));
 
-    // Register your own IWebhookSubscriptionStore and IWebhookEventSink
-    container.Register<IWebhookSubscriptionStore>(new YourDbSubscriptionStore());
-    container.Register<IWebhookEventSink>(new YourEventSink());
+    // Register your own ISubscriptionStore and IEventSink
+    container.Register<ISubscriptionStore>(new YourDbSubscriptionStore());
+    container.Register<IEventSink>(new YourEventSink());
 
     Plugins.Add(new WebhookFeature
     {

@@ -1,3 +1,11 @@
+# 1.5.0 (09/03/2017)
+
+Significant breaking changes in the names of interfaes and core classes
+
+## Breaking Changes
+
+* Renamed all `IWebhook*` interfaces and some types starting with or including the word `Webhook` in them
+
 # 1.4.0 (08/03/2017)
 
 ## Improvements

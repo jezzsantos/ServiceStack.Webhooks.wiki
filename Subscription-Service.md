@@ -89,17 +89,17 @@ Note: You can even set the `SubscriptionAccessRoles` or `SubscriptionSearchRoles
 
 ## Subscription Store
 
-Subscriptions for webhooks need to be stored (in a `IWebhookSubscriptionStore`), once a user of your service subscribes to a webhook (using the API: `POST /webhooks/subscriptions`)
+Subscriptions for webhooks need to be stored (in a `ISubscriptionStore`), once a user of your service subscribes to a webhook (using the API: `POST /webhooks/subscriptions`)
 
 You specify your own store by registering it in the IOC container (before adding the `WebhookFeature` to your AppHost).
 
-If you specify no store, the default `MemoryWebhookSubscriptionStore` will be used, which is fine for testing, but beware that your subscriptions will be lost whenever your service is restarted.
+If you specify no store, the default `MemorySubscriptionStore` will be used, which is fine for testing, but beware that your subscriptions will be lost whenever your service is restarted.
 
 ```
 public override void Configure(Container container)
 {
     // Register your own subscription store
-    container.Register<IWebhookSubscriptionStore>(new MyDbSubscriptionStore());
+    container.Register<ISubscriptionStore>(new MyDbSubscriptionStore());
 
     Plugins.Add(new WebhookFeature();
 }

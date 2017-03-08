@@ -116,9 +116,9 @@ When events are raised they are passed to the event sink (`IEventSink`), typical
 Ideally, for scalability and performance, you would not want to notify all those subscribers on the same thread that raised the event. Probably not even by the same process that raised them. Ideally, that workload is passed onto another process while your services stay responsive.
 
 You specify your own sink by registering it in the IOC container.
-If you specify no sink, the default `AppHostWebhookEventSink` will be used, which is fine for testing, but beware that this sink works synchronously on the same thread that raises the event, and so it is not optimal for scale in production systems.
+If you specify no sink, the default `AppHostEventSink` will be used, which is fine for testing, but beware that this sink works synchronously on the same thread that raises the event, and so it is not optimal for scale in production systems.
 
-The [`AppHostWebhookEventSink`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/AppHostWebhookEventSink.cs) will relay events to all subscribers in the same thread that called `IWebhooks.Publish<TDto>()`.
+The [`AppHostEventSink`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/AppHostEventSink.cs) will relay events to all subscribers in the same thread that called `IWebhooks.Publish<TDto>()`.
 
 You **should** register a different `IEventSink` that will decouple the raising of events from the relays of events to subscribers, using appropriate components in your architecture. (i.e. muti-threading, queues, async hooks etc.)
 
@@ -134,4 +134,4 @@ public override void Configure(Container container)
 }
 ```
 
-**WARNING:** The `AppHostWebhookEventSink` is not designed for use in production systems. If you do NOT register your own `IEventSink` your services will suffer unacceptable performance penalties. 
+**WARNING:** The `AppHostEventSink` is not designed for use in production systems. If you do NOT register your own `IEventSink` your services will suffer unacceptable performance penalties. 

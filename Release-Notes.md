@@ -12,7 +12,7 @@ Significant breaking changes in the names of key interfaces and core classes
 
 * Upgraded `SubscriptionService` to include `PUT /webhooks/subscriptions/history` (relays only) that allows relays to submit delivery results for relaying events to subscribers.
 * Upgraded `SubscriptionService.Get` to include the delivery history
-* Upgraded `AppHostWebhookEventSink` to report delivery status back to the `SubscriptionService.UpdateResults` (in-proc)
+* Upgraded `AppHostEventSink` to report delivery status back to the `SubscriptionService.UpdateResults` (in-proc)
 
 ## Breaking Changes
 
@@ -48,7 +48,7 @@ First release version of the framework. We chose 1.1.0 because we had foolishly 
 
 * Added Azure WorkerRole base classes and polling queue processor patterns.
 * Added dynamic AuthN and AuthZ to `SubscriptionService` (if the `AuthFeature` is detected)
-* Created the `AppHostWebhookEventSink` and configured it as the default `IWebhookEventSink`
+* Created the `AppHostEventSink` and configured it as the default `IWebhookEventSink`
 * Updated docs
 
 # 0.0.2 (Pre-Release) (28/02/2017)

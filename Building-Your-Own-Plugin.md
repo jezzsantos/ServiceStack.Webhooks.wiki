@@ -27,12 +27,17 @@ public interface ISubscriptionStore
         WebhookSubscription Get(string userId, string eventName);
 
         /// <summary>
-        ///     Updates the subscription
+        ///     Gets the specified subscription
+        /// </summary>
+        WebhookSubscription Get(string subscriptionId);
+
+        /// <summary>
+        ///     Updates the specified subscription
         /// </summary>
         void Update(string subscriptionId, WebhookSubscription subscription);
 
         /// <summary>
-        ///     Deletes the subscription
+        ///     Deletes the specified subscription
         /// </summary>
         void Delete(string subscriptionId);
 
@@ -40,7 +45,17 @@ public interface ISubscriptionStore
         ///     Returns all subscription configurations for all users for the specified event,
         ///     and optionally whether they are currently active or not
         /// </summary>
-        List<SubscriptionConfig> Search(string eventName, bool? isActive);
+        List<SubscriptionRelayConfig> Search(string eventName, bool? isActive);
+
+        /// <summary>
+        ///     Adds a new delivery result to the subscription
+        /// </summary>
+        void Add(string subscriptionId, SubscriptionDeliveryResult result);
+
+        /// <summary>
+        ///     Returns the top specified delivery results for the specified subscription (in descending date order)
+        /// </summary>
+        List<SubscriptionDeliveryResult> Search(string subscriptionId, int top);
     }
 ```
 
@@ -66,7 +81,7 @@ public interface IEventSink
     }
 ```
 
-**WARNING:** About the built-in [AppHostWebhookEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/AppHostWebhookEventSink.cs) (the one that is used if you don't configure your own) is _extremely_ limited in what it does. It runs in-proc with your service request pipeline and attempts to raise events to _all_ subscribers on the _same_ thread as the thread that raises the event from your service! That means that your service API call is going to sit there while events are delivered to every subscriber (across the network). This is great for functional testing, but rubbish in production environments.
+**WARNING:** About the built-in [AppHostEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/AppHostEventSink.cs) (the one that is used if you don't configure your own) is _extremely_ limited in what it does. It runs in-proc with your service request pipeline and attempts to raise events to _all_ subscribers on the _same_ thread as the thread that raises the event from your service! That means that your service API call is going to sit there while events are delivered to every subscriber (across the network). This is great for functional testing, but rubbish in production environments.
 
 You **absolutely need** to swap it out for something that is far more scalable, reliable and performant.
 

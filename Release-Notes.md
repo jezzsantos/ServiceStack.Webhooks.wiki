@@ -1,17 +1,36 @@
+# 1.4.0 (08/03/2017)
+
+## Improvements
+
+* Upgraded `SubscriptionService` to include `PUT /webhooks/subscriptions/history` (relays only) that allows relays to submit delivery results for relaying events to subscribers.
+* Upgraded `SubscriptionService.Get` to include the delivery history
+* Upgraded `AppHostWebhookEventSink` to report delivery status back to the `SubscriptionService.UpdateResults` (in-proc)
+
+## Breaking Changes
+
+* `ISubscriptionStore.Search` now includes the `SubscriptionId`, so that relays can report delivery results
+* `ISubscriptionStore.Add` for adding delivery results
+* `ISubscriptionStore.Search` for searching for delivery results
+* `IServiceClient.Post` now returns a `HttpWebResponse`
+* `IWebhookEventServiceClient.Relay` now returns a delivery result (renamed from Post)
+* `ISubscriptionService.UpdateResults` for submitting delivery results
+* `WebhookFeature.SecureSubscriberRoles` renamed from `SubscriptionAccessRoles`
+* `WebhookFeature.SecureRelayRoles` renamed from `SubscriptionSearchRoles`
+
 # 1.3.0 (04/03/2017)
 
 Marks the first release after splitting '[ServiceStack.Webhooks.Azure](https://github.com/jezzsantos/ServiceStack.Webhooks.Azure)' package from the core package [ServiceStack.Webhooks](https://github.com/jezzsantos/ServiceStack.Webhooks), as two independent github repos.
 
 # 1.2.0 (03/03/2017)
 
-# Improvements
+## Improvements
 
 * Allowed for configuring null for roles in role-based access of the SubscriptionService
 * Added end-to-end verification tests for Azure WorkerRole (in local emulator)
 
 ## Breaking changes 
 
-* Changed from IWebhookEventSink.Write<TDto>(string eventName, TDto data);  to IWebhookEventSink.Write(string eventName, Dictionary<string,string> data) for describing events.
+* Changed from `IWebhookEventSink.Write<TDto>(string eventName, TDto data)`  to `IWebhookEventSink.Write(string eventName, Dictionary<string,string> data)` for describing events.
 
 # 1.1.0 (02/03/2017)
 
@@ -20,8 +39,8 @@ First release version of the framework. We chose 1.1.0 because we had foolishly 
 ## Improvements
 
 * Added Azure WorkerRole base classes and polling queue processor patterns.
-* Added dynamic AuthN and AuthZ to SubscriptionService (if the AuthFeature is detected)
-* Created the 'AppHostWebhookEventSink' and configured it as the default 'IWebhookEventSink'
+* Added dynamic AuthN and AuthZ to `SubscriptionService` (if the `AuthFeature` is detected)
+* Created the `AppHostWebhookEventSink` and configured it as the default `IWebhookEventSink`
 * Updated docs
 
 # 0.0.2 (Pre-Release) (28/02/2017)

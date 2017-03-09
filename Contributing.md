@@ -39,13 +39,13 @@ Note: You can examine any of the existing projects, in all of the following sect
 
 ### Project Naming
 
-The word "Webhook" is a single word, lower-case "hook". You project probably needs to start with the prefix "Webhook."
+The word "Webhook" is a single word, lower-case "hook". Your project probably needs to start with the prefix "Webhook."
 
 ### MSBuild targets
 
 We have bunch of shared MSBUILD targets that we use to keep things consistent across all project and to help automate things like the signing of assemblies, and building nuget packages (from *.nuspec), etc.
 
-The shared targets are in a file `[BuildConfiguration.targets](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/BuildConfiguration.targets)'.
+The shared targets are in a file [BuildConfiguration.targets](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/BuildConfiguration.targets)
 
 Once you have created your project, then do this:
 
@@ -71,27 +71,31 @@ using System.Runtime.InteropServices;
 [assembly: Guid("<AGUID>")]
 ```
 
+Make sure that you add: "ServiceStack." to the start of the 'AssemblyTitle' attribute
+
+### GlobalAssemblyInfo
+
 From any other project in the solution, expand the 'Properties' folder, and drag and drop the 'GlobalAssemblyInfo.cs' file from that project into the 'Properties' folder of your new project.
 
 ### Solution Configurations
 
 You must synchronize all project build configurations.
 
-* Open the configuration Manager of the solution in Solution Explorer (right-click on solution -> Configuration Manager)
+* Open the 'Configuration Manager' of the solution in Solution Explorer (right-click on solution -> Configuration Manager)
 * Notice that all projects will have the same configuration as the 'Active Solution' configuration
 * Now switch the 'Active solution configuration' to 'ReleaseNoTestDeploy' configuration (from the drop down at the top), and notice that your new projects, have the 'Release' configuration associated to them.
-* Change each newp project to 'ReleaseNoTestDeploy'.
+* Change each of your new projects to 'ReleaseNoTestDeploy'.
 * Switch back the 'Active solution configuration' to Debug
 * Close the 'Configuration Manager' dialog.
 
 ## Creating Nuget Packages
 
-When the solution builds in the CI environment, and we get a green light, any nuget packages in the solution are built and deployed to nuget.org. (but they will not overwrite the same version as already deployed).
+When the solution builds in the CI environment, and we get a green light, any nuget packages in the solution are automatically built and deployed to nuget.org. (but they will not overwrite the same version as nugets already deployed).
 
 All you have to do to create and publish a new nuget from a project in this solution is the following:
 
-1.  in the same folder as the *.csproj file add a *.nuspec file with exactly the same name as your project file (with a *.nuspec extension)
-2. Then, add the following content to that file:
+1. In the same folder as the *.csproj file add a *.nuspec file with exactly the same name as your project file (with a *.nuspec extension)
+2. Then, edit the file, and add the following content:
 
 ```
 <?xml version="1.0"?>
@@ -112,3 +116,9 @@ All you have to do to create and publish a new nuget from a project in this solu
 ```
 
 Then finally, make sure that the `[assembly: AssemblyDescription("<yourdescription>")]` is populated in your 'AssemblyInfo.cs' for the project with the *.nuspec file.
+
+### Building your Nuget Package
+
+You can then build you *.nuspec file into a nuget package (*.nupkg) by switching the solution build configuration to 'ReleaseNoTestDeploy', and rebuilding the solution.
+
+You will see you new the built (and versioned) *nupkg files in your project directory.

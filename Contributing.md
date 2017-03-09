@@ -86,7 +86,7 @@ You must synchronize all project build configurations.
 
 ## Creating Nuget Packages
 
-When the solution builds in the CI environment, and we get a green light, any nuget packages in the solution are built and deployed to nuget.org.
+When the solution builds in the CI environment, and we get a green light, any nuget packages in the solution are built and deployed to nuget.org. (but they will not overwrite the same version as already deployed).
 
 All you have to do to create and publish a new nuget from a project in this solution is the following:
 
@@ -110,3 +110,5 @@ All you have to do to create and publish a new nuget from a project in this solu
   </metadata>
 </package>
 ```
+
+Then finally, make sure that the `[assembly: AssemblyDescription("<yourdescription>")]` is populated in your 'AssemblyInfo.cs' for the project with the *.nuspec file.

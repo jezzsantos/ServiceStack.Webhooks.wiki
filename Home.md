@@ -90,7 +90,7 @@ See [[Subscription Service]] for more details on how to customize it
 
 Subscriptions for webhooks need to be stored (`ISubscriptionStore`) after a user of your service subscribes to a webhook using the API: `POST /webhooks/subscriptions`.
 
-You specify your own store by registering it in the IOC container. If you specify no store, the default `[`MemorySubscriptionStore`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/MemorySubscriptionStore.cs)` will be used, which is fine for testing, but beware that your subscriptions will be lost whenever your AppHost is restarted.
+You specify your own store by registering it in the IOC container. If you specify no store, the default [`MemorySubscriptionStore`](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/MemorySubscriptionStore.cs) will be used, which is fine for testing, but beware that your subscriptions will be lost whenever your AppHost is restarted.
 
 You **should** register a different `ISubscriptionStore` that will persist subscriptions to some permanent (and perhaps distributed) store in your architecture.
 These stores are typically provided by extensions to the `ServiceStack.Webhooks` framework such as those listed in: [[Plugins]]

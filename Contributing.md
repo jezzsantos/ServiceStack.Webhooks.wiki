@@ -1,5 +1,9 @@
 This page is intended to help developers build and test this project.
 
+# Making a code Suggestion
+
+* Clone the repo, and submit a PR.
+
 # Tools
 
 The following tools are used to develop this project (others may be used):

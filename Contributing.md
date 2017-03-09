@@ -76,3 +76,30 @@ You must synchronize all project build configurations.
 * Change each newp project to 'ReleaseNoTestDeploy'.
 * Switch back the 'Active solution configuration' to Debug
 * Close the 'Configuration Manager' dialog.
+
+## Creating Nuget Packages
+
+When the solution builds in the CI environment, and we get a green light, any nuget packages in the solution are built and deployed to nuget.org.
+
+All you have to do to create and publish a new nuget from a project in this solution is the following:
+
+1.  in the same folder as the *.csproj file add a *.nuspec file with exactly the same name as your project file (with a *.nuspec extension)
+2. Then, add the following content to that file:
+
+```
+<?xml version="1.0"?>
+<package >
+  <metadata>
+    <id>$id$</id>
+    <version>$version$</version>
+    <authors>$author$</authors>
+    <licenseUrl>https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/jezzsantos/ServiceStack.Webhooks</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>$description$</description>
+    <releaseNotes></releaseNotes>
+    <copyright>$copyright$</copyright>
+    <tags>JezzSantos</tags>
+  </metadata>
+</package>
+```

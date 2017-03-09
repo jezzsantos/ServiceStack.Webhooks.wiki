@@ -20,5 +20,59 @@ The only special thing that must be setup in your development environment, is if
 
 This project will depend on your service stack license being registered as an ENVIRONMENT Variable, which is option (c) on for licensing: https://servicestack.net/download
 
-
 **SERVICESTACK_LICENSE**
+
+# Solution
+
+## Adding New Projects
+
+If you add a new project to the solution, these are the things you need to do to make it consistent with other projects in the solution. (Some are not immediately apparent).
+
+Note: You can examine any of the existing projects, in all of the following section, to clarify any misunderstanding.
+
+### Project Naming
+
+The word "Webhook" is a single word, lower-case "hook". You project probably needs to start with the prefix "Webhook."
+
+### MSBuild targets
+
+We have bunch of shared MSBUILD targets that we use to keep things consistent across all project and to help automate things like the signing of assemblies, and building nuget packages (from *.nuspec), etc.
+
+The shared targets are in a file `[BuildConfiguration.targets](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/BuildConfiguration.targets)'.
+
+Once you have created your project, then do this:
+
+* Unload your project in Solution Explorer (right-click -> Unload Project)
+* Edit the project file (right-click -> Edit Project)
+* Replace the 2nd and 3rd XML section that start with a `<PropertyGroup>` (The 'Debug' and 'Release' sections) with the following: `<Import Project="..\BuildConfiguration.targets"/>`
+* Save the file
+* Reload the project in Solution Explorer (right-click -> Reload Project)
+
+### Project Properties
+
+Edit the properties of the project and fix the 'Root Namespace' and 'Assembly Name' to start with the prefix "ServiceStack.Webhooks.<yourprojectname>"
+
+### AssemblyInfo
+
+Remove all attributes except the following:
+```
+using System.Reflection;
+using System.Runtime.InteropServices;
+
+[assembly: AssemblyTitle("ServiceStack.Webhooks.<yourprojectname>")]
+[assembly: AssemblyDescription("")]
+[assembly: Guid("<AGUID>")]
+```
+
+From any other project in the solution, expand the 'Properties' folder, and drag and drop the 'GlobalAssemblyInfo.cs' file from that project into the 'Properties' folder of your new project.
+
+### Solution Configurations
+
+You must synchronize all project build configurations.
+
+* Open the configuration Manager of the solution in Solution Explorer (right-click on solution -> Configuration Manager)
+* Notice that all projects will have the same configuration as the 'Active Solution' configuration
+* Now switch the 'Active solution configuration' to 'ReleaseNoTestDeploy' configuration (from the drop down at the top), and notice that your new projects, have the 'Release' configuration associated to them.
+* Change each newp project to 'ReleaseNoTestDeploy'.
+* Switch back the 'Active solution configuration' to Debug
+* Close the 'Configuration Manager' dialog.

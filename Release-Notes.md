@@ -1,3 +1,14 @@
+# 1.5.2 (10/03/2017)
+
+## Improvements
+
+* Creation of the "ServiceStack.Webhooks.OrmLite" package containing the `OrmLiteSubscriptionStore` (thanks to @mythz)
+* Allowed relays to deliver results through a `IServiceClient.Put()` method
+
+## Fixes
+
+* Using `SystemTime` instead of `DateTime` throughout codes and tests, to support easier testing. (thanks to @georgehemmings)
+ 
 # 1.5.0 (09/03/2017)
 
 Significant breaking changes in the names of key interfaces and core classes

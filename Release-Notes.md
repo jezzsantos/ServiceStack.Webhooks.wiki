@@ -1,9 +1,11 @@
-# 1.5.2 (10/03/2017)
+# 1.5.1-2 (10/03/2017)
+
+The plug-ins begin!
 
 ## Improvements
 
 * Creation of the "ServiceStack.Webhooks.OrmLite" package containing the `OrmLiteSubscriptionStore` (thanks to @mythz)
-* Allowed relays to deliver results through a `IServiceClient.Put()` method
+* Added method for (remote) relays to be able to deliver results to the `SubscriptionService` through a `IServiceClient.Put()` method
 
 ## Fixes
 
@@ -11,7 +13,12 @@
  
 # 1.5.0 (09/03/2017)
 
-Significant breaking changes in the names of key interfaces and core classes
+Significant refactoring and breaking changes in the names of key interfaces and core classes.
+
+## Improvements
+
+* Created `CacheClientSubscriptionStore` so that any `ICacheClient` can be used as a `ISubscriptionStore`
+* Added base class for testing `ISubscriptionStore` custom implementations.
 
 ## Breaking Changes
 

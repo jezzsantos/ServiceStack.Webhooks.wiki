@@ -1,8 +1,11 @@
 This page is intended to help developers build and test this project.
 
-# Making a code Suggestion
+# Making a code change
 
 * Clone the repo, and submit a PR.
+
+When you are done, make sure you run the Resharper -> Code Cleanup across the whole solution!
+(we use the profile called: "ServiceStack.Webhooks")
 
 # Tools
 

@@ -8,3 +8,5 @@
     a. [[Building Your Own Plugin]]
 
 [[Release Notes]]
+
+[[Contributing]]

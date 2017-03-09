@@ -1,6 +1,6 @@
 These are the known 'Plugins' to the `ServiceStack.Webhooks` framework (as of 10th March 2017):
-* [ServiceStack.Webhooks.Azure](https://github.com/jezzsantos/ServiceStack.Webhooks.Azure) includes an Azure table storage `ISubscriptionStore` for storing subscriptions, and includes an Azure Queue `IEventSink` and an Azure WorkerRole for delivering events to subscribers.
-* [ServiceStack.Webhooks.OrmLite](https://github.com/jezzsantos/ServiceStack.Webhooks) that provides an `ISubscriptionStore` enabling the use of any OrmLite connected store.
+* [ServiceStack.Webhooks.Azure](https://www.nuget.org/packages/ServiceStack.Webhooks.Azure/) includes an Azure table storage `ISubscriptionStore` for storing subscriptions, and includes an Azure Queue `IEventSink` and an Azure WorkerRole for delivering events to subscribers.
+* [ServiceStack.Webhooks.OrmLite](https://www.nuget.org/packages/ServiceStack.Webhooks.OrmLite/) that provides an `ISubscriptionStore` enabling the use of any OrmLite connected store.
 
 
 

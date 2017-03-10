@@ -11,8 +11,31 @@ This project, and [ServiceStack.Webhooks](https://www.nuget.org/packages/Service
 
 These are the known additional 'Plugins' to the `ServiceStack.Webhooks` framework (as of 10th March 2017):
 
-* [ServiceStack.Webhooks.Azure](https://www.nuget.org/packages/ServiceStack.Webhooks.Azure/) includes an Azure table storage `ISubscriptionStore` for storing subscriptions, and includes an Azure Queue `IEventSink` and an Azure WorkerRole for delivering events to subscribers.
-* [ServiceStack.Webhooks.OrmLite](https://www.nuget.org/packages/ServiceStack.Webhooks.OrmLite/) that provides an `ISubscriptionStore` enabling the use of any OrmLite connected store.
+## [ServiceStack.Webhooks.Azure](https://www.nuget.org/packages/ServiceStack.Webhooks.Azure/) 
+
+This plugin includes an Azure table storage `ISubscriptionStore` for storing subscriptions, and includes an Azure Queue `IEventSink` and an Azure WorkerRole for delivering events to subscribers.
+
+
+## [ServiceStack.Webhooks.OrmLite](https://www.nuget.org/packages/ServiceStack.Webhooks.OrmLite/) 
+
+This plugin provides an `ISubscriptionStore` enabling the use of any OrmLite connected store.
+
+To make use of [OrmLiteSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/b325238584cc95e31f1c9c8633e77107bbcfd1cc/src/Webhooks.OrmLite/OrmLiteSubscriptionStore.cs) you first need to install the [OrmLite NuGet package of the RDBMS](https://github.com/ServiceStack/ServiceStack.OrmLite#download) you wish to use then register the Dialect Provider and connection string you wish to use, e.g:
+
+```
+container.Register<IDbConnectionFactory>(c => 
+    new OrmLiteConnectionFactory(connectionString, SqlServer2012Dialect.Provider));
+```
+
+Which is used to register the OrmLiteSubscriptionStore:
+
+```
+container.Register<ISubscriptionStore>(c => 
+    new OrmLiteSubscriptionStore(c.Resolve<IDbConnectionFactory>()));
+
+//Create WebhookSubscription and SubscriptionDeliveryResult tables if they don't exist
+container.Resolve<ISubscriptionStore>().InitSchema();
+```
 
 # Build Your Own Plugin
 

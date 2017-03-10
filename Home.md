@@ -10,7 +10,7 @@ The idea is straightforward:
 
 Under the covers, Webhooks are a good example of pub/sub architectures, where the consumers of the events are (typically) decoupled  from the producer of the events. It is generally an asynchronous eventing system for the web.
 
-# How will ServiceStack.Webhooks work?
+# How do ServiceStack.Webhooks work?
 
 In this project, we are basing the subscription model of webhooks on that defined by [GitHub Webhooks](https://developer.github.com/v3/orgs/hooks).
 

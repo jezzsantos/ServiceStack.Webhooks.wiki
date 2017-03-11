@@ -42,6 +42,7 @@ container.RegisterAutoWiredAs<CacheClientSubscriptionStore, ISubscriptionStore>(
 Plugins.Add(new WebhookFeature());
 ```
 
+**WARNING:** About the [CacheClientSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/CacheClientSubscriptionStore.cs) is not that optimal as a store using the `ICacheClient` interface. `ICacheClient` forces us to use cachkeys that enforce a sequential index, that is not really optimal for the kinds of searches that `ISubscriptionStore` demands. If you really want to create a more more optimal `ISubscriptionStore` for your database/backend, you are better not to use the `CacheClientSubscriptionStore` and write your own dedicated `ISubscriptionStore` for your data store.
 
 # Community Provided Plugins
 

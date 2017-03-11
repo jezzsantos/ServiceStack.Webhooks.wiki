@@ -1,6 +1,8 @@
-When we say "plugins", we are referring to the plugins `IEventSink` and `ISubscriptionStore` components you will want to have in your webhook implementation. You have to register at least one of each of these things for things to work end-to-end.
+When we say "plugins", we are referring to the plugins `IEventSink` and `ISubscriptionStore` components you will want to have in your webhook implementation. 
 
-We are expecting everyone who uses the 'ServiceStack.Webhooks' framework to have different requirements for deploying their webhooks, and so will require a variety of plugins to choose from.
+You will have to select and register at least one of each of these things for things for your webhooks to work end-to-end.
+
+We are expecting everyone who uses the 'ServiceStack.Webhooks' framework to have different requirements for deploying their webhooks, and so everyone will require a variety of plugins to choose from.
 
 
 # Provided Plugins
@@ -9,14 +11,21 @@ This project, [ServiceStack.Webhooks](https://www.nuget.org/packages/ServiceStac
 
 ## [AppHostEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/AppHostEventSink.cs) 
 
-The built-in and default `IEventSink` that delivers events to subscribers in-proc with the service that raised the event. Great for testing, crappy for production.
+The built-in and default `IEventSink` that delivers events to subscribers in-proc with the service that raised the event. Great for testing, crappy for production. 
+
+**Warning:** If you don't register any other `IEventSink` this one is used as the default.
+
 ## [MemorySubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/MemorySubscriptionStore.cs) 
 
 The built-in and default `ISubscriptionStore` that saves subscriptions in the memory of your service. Great for testing, crappy for production.
 
+**Warning:** If you don't register any other `ISubscriptionStore` this one is used as the default.
+
 ## [CacheClientSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/CacheClientSubscriptionStore.cs) 
 
-An `ISubscriptionStore` using the currently registered `ICacheClient`. If you already have your own `ICacheClient` registered in your AppHost and want to use that store as your subscription store, you can simply just register the `CacheClientSubscriptionStore` as your `ISubscriptionStore`.
+An `ISubscriptionStore` that will use the currently registered `ICacheClient`. 
+
+If you already have your own `ICacheClient` registered in your AppHost and want to use that as your subscription store, you can simply just register the `CacheClientSubscriptionStore` as your `ISubscriptionStore`.
 
 So for example, if you want to use Redis as your store, you could just do this:
 

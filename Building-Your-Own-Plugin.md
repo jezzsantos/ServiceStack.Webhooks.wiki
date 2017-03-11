@@ -136,3 +136,7 @@ public override void Configure(Container container)
 ```
 
 Sit back, and start raising events from your service! And let your plugins do all the hard work.
+
+# Tell us about it!
+
+One last thing. Don;t forget to tell us about your neat plugin, so that we can publish it on our [[Plugins]] page for other to use. Good luck!

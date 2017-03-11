@@ -83,14 +83,14 @@ public override void Configure(Container container)
 
     Plugins.Add(new WebhookFeature
     {
-        SecureSubscriberRoles = "accessrole1",
-        SecureRelayRoles = "searchrole1;searchrole2"
+        SecureSubscriberRoles = "subscriber;Admin",
+        SecureRelayRoles = "relay"
     });
 
 }
 ```
 
-Note: You can even set the `SecureSubscriberRoles` or `SecureRelayRoles` to null if you don't want to use role-based access to secure those specific operations.
+Note: You can even set the `SecureSubscriberRoles` or `SecureRelayRoles` to null if you don't want to use role-based access to secure those specific service operations.
 
 ## Subscription Store
 

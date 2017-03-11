@@ -1,4 +1,4 @@
-When we say "plugins", we are referring to the plugins `IEventSink` and `ISubscriptionStore` components you will want to have in your webhook implementation. 
+When we say "plugins", we are referring to the plugins `IEventSink` and `ISubscriptionStore` components you will want to have in your webhook implementation to complete it. 
 
 ![](https://raw.githubusercontent.com/jezzsantos/ServiceStack.Webhooks/master/docs/images/Webhooks.Architecture.PNG)
 

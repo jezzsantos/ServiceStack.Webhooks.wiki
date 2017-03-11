@@ -21,7 +21,7 @@ public override void Configure(Container container)
 
 Note: You must add the `WebhookFeature` _after_ you add any of these plugins:
 * `new ValidationFeature()` - this is necessary to validate incoming messages to the `SubscriptionService`
-* `new AuthFeature()` - not necessary unless you want to secure access to the `SubscriptionService`.
+* `new AuthFeature()` - not necessary unless you want to secure access to the `SubscriptionService`. But if you do don't forget to checkout how to customize the [[Subscription Service]]
 
 # Customizing the WebhookFeature
 

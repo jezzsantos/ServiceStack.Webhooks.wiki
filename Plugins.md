@@ -1,4 +1,6 @@
-Wen we say plugins, we are referring to the plugin `IEventSink` and `ISubscriptionStore` componetns you wan to use in your webhook implementation. You have to register at least one of each for things to work end-to-end.
+When we say "plugins", we are referring to the plugin `IEventSink` and `ISubscriptionStore` componetns you wan to use in your webhook implementation. You have to register at least one of each for things to work end-to-end.
+
+We are expecting everyone who uses the 'ServiceStack.Webhook' framework to have different requirements for deploying their webhooks, and so will require a variety of plugin to work for them.
 
 
 # Provided Plugins

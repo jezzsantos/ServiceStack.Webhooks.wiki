@@ -1,5 +1,7 @@
 When we say "plugins", we are referring to the plugins `IEventSink` and `ISubscriptionStore` components you will want to have in your webhook implementation. 
 
+![](https://raw.githubusercontent.com/jezzsantos/ServiceStack.Webhooks/master/docs/images/Webhooks.Architecture.PNG)
+
 You will have to select and register at least one of each of these things for things for your webhooks to work end-to-end.
 
 We are expecting everyone who uses the 'ServiceStack.Webhooks' framework to have different requirements for deploying their webhooks, and so everyone will require a variety of plugins to choose from.

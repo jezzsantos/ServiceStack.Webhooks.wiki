@@ -52,12 +52,13 @@ These are the known additional 'Plugins' to the `ServiceStack.Webhooks` framewor
 
 This plugin includes an Azure table storage `ISubscriptionStore` for storing subscriptions, and includes an Azure Queue `IEventSink` and an Azure WorkerRole for delivering events to subscribers.
 
+See [Getting Started](https://github.com/jezzsantos/ServiceStack.Webhooks.Azure#getting-started) for more details.
 
 ## [ServiceStack.Webhooks.OrmLite](https://www.nuget.org/packages/ServiceStack.Webhooks.OrmLite/) 
 
-This plugin provides an `ISubscriptionStore` enabling the use of any OrmLite connected store.
+This plugin provides an `ISubscriptionStore` for OrmLite enabling the use of any OrmLite connected store.
 
-To make use of [OrmLiteSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/b325238584cc95e31f1c9c8633e77107bbcfd1cc/src/Webhooks.OrmLite/OrmLiteSubscriptionStore.cs) you first need to install the [OrmLite NuGet package of the RDBMS](https://github.com/ServiceStack/ServiceStack.OrmLite#download) you wish to use then register the Dialect Provider and connection string you wish to use, e.g:
+To make use of [OrmLiteSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.OrmLite/OrmLiteSubscriptionStore.cs) you first need to install the [OrmLite NuGet package of the RDBMS](https://github.com/ServiceStack/ServiceStack.OrmLite#download) you wish to use then register the Dialect Provider and connection string you wish to use, e.g:
 
 ```
 container.Register<IDbConnectionFactory>(c => 

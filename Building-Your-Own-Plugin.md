@@ -67,7 +67,9 @@ Simply:
 
 ### Developing your own EventSink plugin ([IEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IEventSink.cs))
 
-However, creating your own '[IEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IEventSink.cs)' is **not** quite so straightforward. (See below for more details).
+However, creating your own '[IEventSink](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Interfaces/IEventSink.cs)' is **not** quite so straightforward.
+
+Implementing the interface is a doddle, but the infrastructure you have behind it isn't.
 
 ```
 public interface IEventSink
@@ -81,26 +83,29 @@ public interface IEventSink
 
 ### Design your sink
 
-Before you start cutting any code, you will need a plan for your new plugin (`IEventSink`).
+Before you start cutting any code, you will need a plan for your new `IEventSink` plugin.
 In general the sink plugin is going to need two parts:
 
-The first part (the Sink) is generally going to need to use some (asynchronous) and reliable, messaging technology that won't fail, and that 'stores-and-forwards' the raised event so that the second part (the Relay) can pick up the event and deliver it to all registered subscribers.
+* **Sink** - The first part is generally going to need to use some (asynchronous) and reliable, messaging technology that won't fail, and that 'stores-and-forwards' the raised event 
+* **Relay** - the second part picks up the event and delivers it to all registered subscribers (dealing with network latency, availability, network connectivity issues and retries etc.).
 
-There are many ways to do this, but commonly a ServiceBus or Queue is used as the Sink part, and then another compute service (i.e separate elastic process) performs the Relay part.
+There are many ways to do this combo, but commonly a ServiceBus or Queue is used as the 'Sink' part, and then some another compute service (i.e separate elastic process) performs the 'Relay' part.
 
-You can see an example of that pattern in the [](https://github.com/jezzsantos/ServiceStack.Webhooks.Azure) plugin. But there are many others even with Azure.
+You can see an example of that in the [ServiceStack.Webooks.Azure](https://github.com/jezzsantos/ServiceStack.Webhooks.Azure) plugin. But there are many others ways to solve this problem even with Azure.
 
 The choice is entirely yours.
 
 However, please consider the following in your design:
 
-* All events that are raised from your service, will be passed (synchronously) from your service code to the configured Sink `ÌWebhookEventSink`. Therefore, you will want to avoid doing too much processing at this point, otherwise calls to your service will suffer that performance penalty every time.
-* You will want whatever other process that picks up the events and delivers them to subscribers (the Relay) to do that reliably, otherwise if events are lost subscribers don't get notified, and downstream tool-chains that rely on those webhooks won't be executed. Not a fabulous user experience for your subscribers.
-* The component that you choose to 'relay' events to subscribers, is likely to be asynchronous, and ideally elastic (scales to demand), and will want to implement some kind of timeout and some kind of retry mechanism, since you don't want to assume that subscribers endpoints are always online all the time, and that their subscription configuration is necessarily valid at the time of delivery. And just quietly, a reminder about these [fallicies](https://en.m.wikipedia.org/wiki/Fallacies_of_distributed_computing) 
+* All events that are raised from your service, will be passed (synchronously) from your service code to the configured Sink `IEventSink`. Therefore, you will want to avoid doing too much processing at this point, otherwise calls to your service will suffer that performance penalty every time.
+* You will want the Relay process that picks up the events and delivers them to subscribers to do that reliably, otherwise if events are lost subscribers don't get notified, and downstream tool-chains that rely on those webhooks won't be executed. Not a fabulous user experience for your subscribers!
+* The 'Relay' component that you choose to sent events to subscribers over HTTP, is likely to be asynchronous, and ideally highly responsive and elastic (scales to demand), and will want to implement some kind of timeout and some kind of retry mechanism, since you don't want to assume that subscribers endpoints are always online all the time, and that their subscription configuration is necessarily valid at the time of delivery. 
 
-Having said all that, there are a bunch of cloud based technologies that do all that kind of stuff for you, all you have to do is learn how to wield them, and use them as they are intended to be used.
+And just quietly....a reminder about these [fallicies](https://en.m.wikipedia.org/wiki/Fallacies_of_distributed_computing) just in case your assuming any of them.
 
-Then once you have all that sorted, create your 'IEventSink', and plug it in as we show below.
+Having said all that, there are a bunch of cloud technologies that do all that kind of stuff for you, all you have to do is learn how to wield them, and use them as they are intended to be used.
+
+Once you have all that sorted, create your 'IEventSink'.
 
 # Implement your sink
 
@@ -130,4 +135,4 @@ public override void Configure(Container container)
 }
 ```
 
-Sit back, and start raising events from your service! And let your plugin do the work.
+Sit back, and start raising events from your service! And let your plugins do all the hard work.

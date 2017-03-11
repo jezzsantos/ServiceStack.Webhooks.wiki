@@ -42,7 +42,7 @@ container.RegisterAutoWiredAs<CacheClientSubscriptionStore, ISubscriptionStore>(
 Plugins.Add(new WebhookFeature());
 ```
 
-**WARNING:** About the [CacheClientSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/CacheClientSubscriptionStore.cs) is not that optimal as a store using the `ICacheClient` interface. `ICacheClient` forces us to use cachkeys that enforce a sequential index, that is not really optimal for the kinds of searches that `ISubscriptionStore` demands. If you really want to create a more more optimal `ISubscriptionStore` for your database/backend, you are better not to use the `CacheClientSubscriptionStore` and write your own dedicated `ISubscriptionStore` for your data store.
+**WARNING:** About the [CacheClientSubscriptionStore](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks/CacheClientSubscriptionStore.cs) is _not that optimal_ as a store using the `ICacheClient` interface. `ICacheClient` forces us to use cache keys that enforce a linear index, that is not really optimal for the kinds of varied searches that `ISubscriptionStore` demands. If you really want to create a more more optimal `ISubscriptionStore` for your database/backend, you are better not to use the `CacheClientSubscriptionStore` and write your own dedicated `ISubscriptionStore` for your data specific store. Then of course share it on github for others to use. We will list it here or you.
 
 # Community Provided Plugins
 
@@ -77,3 +77,5 @@ container.Resolve<ISubscriptionStore>().InitSchema();
 # Build Your Own Plugin
 
 If you don't see what you are looking for here, see the [[Building Your Own Plugin]] page for how to get what you need.
+
+(Just don't forget to tell us here about it, so we can add it to this list).

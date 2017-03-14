@@ -1,4 +1,8 @@
-# 1.6.0 (14/03/2017)
+# 1.7.0 (15/03/2017)
+
+We now produce both signed and unsigned assemblies to different packages: ServiceStack.Webhooks and ServiceStack.Webhooks.Signed.
+
+# 1.6.0 (14/03/2017) (deleted)
 
 All assemblies are now strong-name signed
 

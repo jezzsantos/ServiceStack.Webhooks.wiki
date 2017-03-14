@@ -1,3 +1,7 @@
+# 1.6.0 (14/03/2017)
+
+All assemblies are now strong-name signed
+
 # 1.5.1-2 (10/03/2017)
 
 The plug-ins begin!

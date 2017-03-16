@@ -1,3 +1,9 @@
+# 1.8.0 (16/03/2017)
+
+# Breaking changes
+
+* Reverted to `IEventSink.Write(string eventName, object data)` since the string dictionary was not being de-serialized correctly across processes.
+
 # 1.7.0 (15/03/2017)
 
 We now produce both signed and unsigned assemblies to different packages: ServiceStack.Webhooks and ServiceStack.Webhooks.Signed.

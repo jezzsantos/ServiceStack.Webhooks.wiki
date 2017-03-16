@@ -1,8 +1,10 @@
-# 1.8.0 (16/03/2017)
+# 1.9.0 (16/03/2017)
 
 # Breaking changes
 
-* Reverted to `IEventSink.Write(string eventName, object data)` since the string dictionary was not being de-serialized correctly across processes.
+* Changed to `IEventSink.Write(WebhookEvent webhookEvent)` since the string dictionary was not being de-serialized correctly across processes, and changed `IEventServiceClient.Relay(SubscriptionRelayConfig subscription, WebhookEvent webhookEvent)` to follow
+
+# 1.8.0 (16/03/2017) (deleted)
 
 # 1.7.0 (15/03/2017)
 

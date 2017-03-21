@@ -1,3 +1,9 @@
+# 1.9.1 (22/03/2017)
+
+# Fixes
+
+* Fixed NullReferenceException raised when a delivery result is uploaded to the 'SubscriptionService' when the subscription no longer exists
+
 # 1.9.0 (16/03/2017)
 
 # Breaking changes

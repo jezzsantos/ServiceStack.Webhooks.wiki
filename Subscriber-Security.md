@@ -19,11 +19,11 @@ Proxy-Connection: Keep-Alive
 }
 ```
 
-The subscriber receive this request, and would normally return a 200 - OK response.
+The subscriber receives this request, and would normally return a '200 - OK' response.
 
 ## The Threat
 
-Since the endpoint is publicly available and listening, *any* source can POST *any* data to it (once it becomes known on the internet), and therefore a malicious system could POST malicious events to the endpoint that may interrupt or interfere with subscriber's systems.
+Since the endpoint is publicly available and listening, *any* source can POST *any* data to it (once it becomes known on the internet), and therefore a malicious attacker could POST malicious events to the endpoint that may interrupt or interfere with subscriber's systems.
 
 ## The Mitigation
 
@@ -41,12 +41,84 @@ The basic process for adding this protection is:
 2. When registering a subscription, set the `config.secret` with this encoded secret.
 3. When receiving a webhook event in your subscribers service, calculate the HMAC signature of the request body, (using the secret you stored), and compare that signature with the signature included in the `X-Hub-Signature` header of the webhook event itself.
 4. If the signatures do not match, then disregard and don not process the request.
-5. Always return a 200 - OK, even if the signatures don't match.
+5. Always return a '200 - OK', even if the signatures don't match.
 
 Now, lets jump in and look at how you would verify that signature in your subscriber service, assuming that you have set a secret in your subscription.
 
+Assume you have exposed a ServiceStack service as your subscriber service for the message at the top of this page.
 
+It might look like this:
 
+```
+internal class MyService : Service
+{
+    public void Post(HelloDto request)
+    {
+        // They said hello!
+        var message = request.Text;
+       
+        // The event name, messaging metadata are included in the headers
+        var eventName = Request.Headers["X-Webhook-Event"];
+        var deliveryId = Request.Headers["X-Webhook-Delivery"];
+        var signature = Request.Headers["X-Hub-Signature"];
+    }
+}
 
+[Route("/hello", "POST")]
+public class HelloDto
+{
+    public string Text { get; set; }
+}
+```
 
+And this event was POSTed to it:
 
+```
+POST http://myserver/hello HTTP/1.1
+Accept: application/json
+User-Agent: ServiceStack .NET Client 4.56
+Accept-Encoding: gzip,deflate
+X-Webhook-Delivery: 7a6224aad9c8400fb0a70b8a71262400
+X-Hub-Signature: sha1=d1194597f3480b2efe8c4f970f817c5c7cbb98625ee941debdf619d42beb9aee
+X-Webhook-Event: hello
+Content-Type: application/json
+Host: myserver
+Content-Length: 26
+Expect: 100-continue
+Proxy-Connection: Keep-Alive
+
+{
+    "Text": "I said hello"
+}
+```
+
+Notice that the header `X-Hub-Signature` is now included in the request. This header **is only present** if your subscription has defined a 'secret'. The event is otherwise the same as it would be if you didn't define a 'secret'.
+
+Now, to ensure that the event was raised from the service that you subscribed to, you need to calculate a signature for the event using your secret, and compare that to the signature included in the `X-Hub-Signature` header. If they match, you have authenticated the sender of the event. Otherwise, someone else sent it.
+
+This is how you might do that:
+
+```
+internal class MyService : Service
+{
+    public void Post(HelloDto request)
+    {
+        var signature = Request.Headers[WebhookEventConstants.SecretSignatureHeaderName]; // "X-Hub-Signature"
+        if (signature == null)
+        {
+            // The signature was not present, ignore the event!
+            return;
+        }
+        if (!Request.VerifySignature(signature, "YOURBASE64ENCODEDSECRET"))
+        {
+            // This signature was invalid, ignore the event!
+            return;
+        }
+
+        // They said hello!
+        var message = request.Text;
+    }
+}
+```
+
+**WARNING:** We recommend that you store the secret somewhere safe, because if an attacker can discover your secret, they can spoof the service that raises events to your endpoint.

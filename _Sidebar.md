@@ -3,12 +3,13 @@
 1. [[Getting Started]]
 
     a. [[Subscription Service]]
-2. [[Plugins]]
-
-    a. [[Building Your Own Plugin]]
-3. Subscribers
+2. [[Raising Events|Raising]]
+3. [[Subscribing To Events|Subscribing]]
 
     a. [[Subscriber Security]]
+4. [[Plugins]]
+
+    a. [[Building Your Own Plugin]]
 
 [[Release Notes]]
 

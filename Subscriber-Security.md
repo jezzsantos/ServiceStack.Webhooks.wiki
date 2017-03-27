@@ -33,19 +33,21 @@ HMAC signatures only ensure 'authenticity' that the sender of the message is in 
 
 **Note:** HMAC signatures do not encrypt the message. The message remains in plain text, so to maintain 'confidentiality', your endpoints *should* always be secured with HTTPS.
 
-## The Implementation
-
 The basic process for adding this protection is:
 
-1. Create a random secret key (8 or more characters) and then Base64 encode these characters.
+1. Create, and store, a random secret key (8 or more characters) and then Base64 encode these characters.
 2. When registering a subscription, set the `config.secret` with this encoded secret.
 3. When receiving a webhook event in your subscribers service, calculate the HMAC signature of the request body, (using the secret you stored), and compare that signature with the signature included in the `X-Hub-Signature` header of the webhook event itself.
 4. If the signatures do not match, then disregard and don not process the request.
 5. Always return a '200 - OK', even if the signatures don't match.
 
-Now, lets jump in and look at how you would verify that signature in your subscriber service, assuming that you have set a secret in your subscription.
+As a normal secure pre-caution rotate your secrets often, and update your webhook subscription. Store your secrets safely.
 
-Assume you have exposed a ServiceStack service as your subscriber service for the message at the top of this page.
+## The Implementation
+
+Now, lets jump in and look at how you would verify that signature in your subscriber service, assuming that you have set a secret in your webhook subscription.
+
+Assume you have exposed a ServiceStack service as your subscriber service to receive the event shown the top of this page.
 
 It might look like this:
 
@@ -56,11 +58,6 @@ internal class MyService : Service
     {
         // They said hello!
         var message = request.Text;
-       
-        // The event name, messaging metadata are included in the headers
-        var eventName = Request.Headers["X-Webhook-Event"];
-        var deliveryId = Request.Headers["X-Webhook-Delivery"];
-        var signature = Request.Headers["X-Hub-Signature"];
     }
 }
 
@@ -71,7 +68,7 @@ public class HelloDto
 }
 ```
 
-And this event was POSTed to it:
+Then this event is POSTed to it:
 
 ```
 POST http://myserver/hello HTTP/1.1
@@ -92,9 +89,11 @@ Proxy-Connection: Keep-Alive
 }
 ```
 
-Notice that the header `X-Hub-Signature` is now included in the request. This header **is only present** if your subscription has defined a 'secret'. The event is otherwise the same as it would be if you didn't define a 'secret'.
+Notice that the header `X-Hub-Signature` is now included in the request. This header **is only present** if your subscription has defined a 'secret'. The event headers and body are the same as it would be if you didn't define a 'secret'. The only difference is the presence of the `X-Hub-Signature` header.
 
-Now, to ensure that the event was raised from the service that you subscribed to, you need to calculate a signature for the event using your secret, and compare that to the signature included in the `X-Hub-Signature` header. If they match, you have authenticated the sender of the event. Otherwise, someone else sent it.
+Now, to ensure that the event was raised from the service that you subscribed to, you need to calculate a signature for the event using your stored secret, and compare that signature to the signature included in the `X-Hub-Signature` header.
+
+If they match, you have authenticated the sender of the event. Otherwise, if it does not match, or no signature is present then someone else might has sent the event, and you should ignore it.
 
 This is how you might do that:
 
@@ -121,4 +120,4 @@ internal class MyService : Service
 }
 ```
 
-**WARNING:** We recommend that you store the secret somewhere safe, because if an attacker can discover your secret, they can spoof the service that raises events to your endpoint.
+**WARNING:** We recommend that you store the secret somewhere safe, because if an attacker can discover your secret, they can spoof the service that raises events to your endpoint and this security measure is compromised.

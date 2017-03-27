@@ -18,7 +18,7 @@ POST /webhooks/subscriptions
 ```
 
 Where 'hello' and 'goodbye' are the names of the published events raised by that service. 
-Where the `config.url` is a POST public internet endpoint.
+Where the `config.url` is a public internet endpoint that handles the event when it is raised.
 
 ## Security
 

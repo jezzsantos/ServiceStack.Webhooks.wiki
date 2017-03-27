@@ -95,7 +95,11 @@ Now, to ensure that the event was raised from the service that you subscribed to
 
 If they match, you have authenticated the sender of the event. Otherwise, if it does not match, or no signature is present then someone else might has sent the event, and you should ignore it.
 
-This is how you might do that:
+First install:
+
+`Install-Package ServiceStack.Webhooks.Interfaces`
+
+Then check the signature like this:
 
 ```
 internal class MyService : Service

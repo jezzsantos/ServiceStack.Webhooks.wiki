@@ -27,11 +27,11 @@ Since the endpoint is publicly available and listening, *any* source can POST *a
 
 ## The Mitigation
 
-To protect against unexpected sources POSTing unexpected events to your subscriber endpoints you can secure then with HMAC signatures. (Described [here](https://developer.github.com/webhooks/securing/) on GitHub).
+To protect against unexpected sources POSTing unexpected events to your subscriber endpoints you can secure then with HMAC signatures [RFC]. (Described [here](https://developer.github.com/webhooks/securing/) on GitHub, and specified [here](https://pubsubhubbub.github.io/PubSubHubbub/pubsubhubbub-core-0.4.html#authednotify)).
 
-HMAC signatures only ensure that the sender of the message is in fact the expected sender of the message (i.e. the service that your registered your webhook with).
+HMAC signatures only ensure 'authenticity' that the sender of the message is in fact the expected sender of the message (i.e. the service that your registered your webhook with).
 
-**Note:** HMAC signatures do not encrypt the message. The message is still in plain text, so to maintain confidentiality, your endpoints *should* always be secured with HTTPS.
+**Note:** HMAC signatures do not encrypt the message. The message remains in plain text, so to maintain 'confidentiality', your endpoints *should* always be secured with HTTPS.
 
 ## The Implementation
 
@@ -42,6 +42,8 @@ The basic process for adding this protection is:
 3. When receiving a webhook event in your subscribers service, calculate the HMAC signature of the request body, (using the secret you stored), and compare that signature with the signature included in the `X-Hub-Signature` header of the webhook event itself.
 4. If the signatures do not match, then disregard and don not process the request.
 5. Always return a 200 - OK, even if the signatures don't match.
+
+Now, lets jump in and look at how you would verify that signature in your subscriber service, assuming that you have set a secret in your subscription.
 
 
 

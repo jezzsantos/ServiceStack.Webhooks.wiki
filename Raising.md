@@ -1,8 +1,9 @@
 To raise events from your own services:
 
-1. `Install-Package ServiceStack.Webhooks`, and add the `WebhookFeature` to your AppHost (see [[Getting Started]])
-2. Add the `IWebhooks` dependency to your service
-3. Call: `IWebhooks.Publish<TDto>(string eventName, TDto data)`. 
+1. `Install-Package ServiceStack.Webhooks`
+2. Add the `WebhookFeature` to your AppHost (see [[Getting Started]])
+3. Add the `IWebhooks` dependency to any of your services
+4. Call: `IWebhooks.Publish<TDto>(string eventName, TDto data)`. 
 
 It is as simple as this:
 

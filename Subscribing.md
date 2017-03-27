@@ -17,4 +17,23 @@ POST /webhooks/subscriptions
 }
 ```
 
-where 'hello' and 'goodbye' were the names of the published events raised by that service.
+Where 'hello' and 'goodbye' are the names of the published events raised by that service. 
+Where the `config.url` is a POST public internet endpoint.
+
+## Security
+
+By providing a `config.secret` in the registration, you can request that events are raised to your service securely.
+
+```
+POST /webhooks/subscriptions
+{
+    "name": "My Webhook",
+    "events": ["hello", "goodbye"],
+    "config": {
+        "url": "http://myserver/api/incoming",
+        "secret": "mybase64encodedsecret"
+    }
+}
+```
+
+See [[Subscriber Security]] for more details.

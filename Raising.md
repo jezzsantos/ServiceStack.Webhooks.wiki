@@ -19,4 +19,4 @@ internal class HelloService : Service
 }
 ```
 
-The `TDo data` can be any POCO or none.
+The `data` that you publish with the `eventName` can be any POCO/DTO or none.

@@ -40,10 +40,12 @@ The basic process for adding this protection is:
 1. Create, and store, a random secret key (8 or more characters) and then Base64 encode these characters.
 2. When registering a subscription, set the `config.secret` with this encoded secret.
 3. When receiving a webhook event in your subscribers service, calculate the HMAC signature of the request body, (using the secret you stored), and compare that signature with the signature included in the `X-Hub-Signature` header of the webhook event itself.
-4. If the signatures do not match, then disregard and don not process the request.
-5. Always return a '200 - OK', even if the signatures don't match.
+4. If the signatures do not match, then disregard it, and don't process the request any further.
+5. Return a '401 - Unauthorized' if signatures do not match
 
 As a normal secure pre-caution rotate your secrets often, and update your webhook subscription. Store your secrets safely.
+
+**Note:** If you choose to return '401 - Unauthorized' (or in fact any 4XX statuscode) and the real caller was a system using the ServiceStack.Webhooks relay, the chances are that your webhook subscription will be automatically disabled. This should not concern you too much if things are setup correctly, because your signature check should not fail if the real caller was that service. But if for example, you have several webhooks pointing to the same endpoint, or you receive an event before you set up the secret, you may stop receiving events, because your webhook may have been automatically disabled.
 
 ## The Implementation
 

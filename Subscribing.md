@@ -4,6 +4,8 @@ Subscribers to webhook events raised by your services will need to:
 2. Create a webhook subscription to those events, configured with the URL of the public internet endpoint. (by calling `POST /webhooks/subscriptions`)
 3. Handle the POSTed request in the public internet endpoint, and do whatever they like with the event and the specific event's data. 
 
+# Subscribing
+
 To subscribe to a webhook, you would POST the following, to the subscription service:
 
 ```
@@ -37,3 +39,7 @@ POST /webhooks/subscriptions
 ```
 
 See [[Subscriber Security]] for more details.
+
+# Creating an endpoint
+
+The subscriber receives this event, and would normally return a '200 - OK', '201 - Created', '202 - Accepted' or '204 - No Content' response.

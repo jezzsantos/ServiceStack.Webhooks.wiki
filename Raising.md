@@ -21,7 +21,7 @@ internal class HelloService : Service
 
 The `data` that you publish with the `eventName` can be any POCO/DTO or none.
 
-In this case the following event would be sent to a subscriber:
+In this case, an event like the following would be sent to a subscriber:
 
 ```
 POST http://asubscriber/hello HTTP/1.1

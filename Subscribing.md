@@ -4,7 +4,7 @@ Subscribers to webhook events raised by your services will need to:
 2. Create a webhook subscription to those events, configured with the URL of the public internet endpoint. (by calling `POST /webhooks/subscriptions`)
 3. Handle the POSTed request in the public internet endpoint, and do whatever they like with the event and the specific event's data. 
 
-# Creating a subscription
+# Subscribing to Events
 
 To subscribe to a webhook, `Install-Package ServiceStack.Webhooks.Interfaces`, and POST the following, to the subscription service:
 
@@ -56,7 +56,7 @@ POST /webhooks/subscriptions
 
 See [[Subscriber Security]] for more details.
 
-# Creating an endpoint
+# Consuming Events
 
 Now you will need to create a public internet endpoint to receive the webhook event when it is fired.
 
@@ -80,7 +80,7 @@ Proxy-Connection: Keep-Alive
 }
 ```
 
-Then you would create a subscriber service that looked something like this:
+Then you might create a subscriber service that looked something like this:
 
 ```
 internal class MySubscriber : Service
@@ -99,7 +99,9 @@ public class HelloDto
 }
 ```
 
-You would normally return a '201 - Created', or any of these: '200 - OK', '202 - Accepted' or '204 - No Content' response (any 2XX or 3XX statuscode is acceptable).
+You would normally return a '201 - Created' in response to this event, or any of these: '200 - OK', '202 - Accepted' or '204 - No Content' response (any 2XX or 3XX statuscode is acceptable).
+
+**Note:** If you return any 4XX or 5XX statuscode your webhook subscription will probably be automatically disabled, and no more events will be POSTed to your subscriber service. This is the normal policy for subscribers, since 4XX or 5XX indicates an endpoint that is either incorrectly configured (4XX) or broken/unreachable (5XX).
 
 Notice that the incoming message also includes a `X-Webhook-Delivery` and `X-Webhook-Event` headers.
 

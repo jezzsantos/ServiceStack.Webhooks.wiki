@@ -101,10 +101,15 @@ public class HelloDto
 
 You would normally return a '201 - Created' in response to this event, or any of these: '200 - OK', '202 - Accepted' or '204 - No Content' response (any 2XX or 3XX statuscode is acceptable).
 
-**Note:** If you return any 4XX or 5XX statuscode your webhook subscription will probably be automatically disabled, and no more events will be POSTed to your subscriber service. This is the normal policy for subscribers, since 4XX or 5XX indicates an endpoint that is either incorrectly configured (4XX) or broken/unreachable (5XX).
+**Note:** If your subscriber service returns any a 4XX or 5XX statuscode, your webhook subscription will probably be automatically disabled, and no more events will be POSTed to it. 
+This is the normal policy for subscribers (by relays), since 4XX or 5XX indicates an endpoint that is either incorrectly configured (4XX) or broken/unreachable (5XX). (You can see that policy implemented [in the `Relay` method](https://github.com/jezzsantos/ServiceStack.Webhooks/blob/master/src/Webhooks.Relays/Clients/EventServiceClient.cs#L29))
+
+## Metadata
 
 Notice that the incoming message also includes a `X-Webhook-Delivery` and `X-Webhook-Event` headers.
 
 The `X-Webhook-Event` value is the name of the event that was raised.
 
 The `X-Webhook-Delivery` value can be used (for example) as a unique identifier to prevent replay attacks.
+
+The `X-Hub-Signature` header is described in [[Subscriber Security]]

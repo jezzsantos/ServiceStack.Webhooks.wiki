@@ -99,4 +99,10 @@ public class HelloDto
 }
 ```
 
-The subscriber receives this event, and would normally return a '200 - OK', '201 - Created', '202 - Accepted' or '204 - No Content' response (any 2XX or 3XX statuscode is acceptable).
+You would normally return a '201 - Created', or any of these: '200 - OK', '202 - Accepted' or '204 - No Content' response (any 2XX or 3XX statuscode is acceptable).
+
+Notice that the incoming message also includes a `X-Webhook-Delivery` and `X-Webhook-Event` headers.
+
+The `X-Webhook-Event` value is the name of the event that was raised.
+
+The `X-Webhook-Delivery` value can be used (for example) as a unique identifier to prevent replay attacks.

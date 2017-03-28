@@ -70,7 +70,7 @@ Accept-Encoding: gzip,deflate
 X-Webhook-Delivery: 7a6224aad9c8400fb0a70b8a71262400
 X-Webhook-Event: hello
 Content-Type: application/json
-Host: myserver
+Host: mysubscriber
 Content-Length: 26
 Expect: 100-continue
 Proxy-Connection: Keep-Alive

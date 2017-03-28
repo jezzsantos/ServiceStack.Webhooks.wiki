@@ -23,15 +23,17 @@ The subscriber receives this request, and would normally return a '200 - OK' res
 
 ## The Threat
 
-Since the endpoint is publicly available and listening, *any* source can POST *any* data to it (once it becomes known on the internet), and therefore a malicious attacker could POST malicious events to the endpoint that may interrupt or interfere with subscriber's systems.
+Since the endpoint is publicly available and listening, *anyone* could POST *any* data to it (once it becomes known on the internet), and therefore a malicious attacker could POST malicious events to the endpoint that may interrupt or interfere with subscriber's systems.
 
 ## The Mitigation
 
-To protect against unexpected sources POSTing unexpected events to your subscriber endpoints you can secure then with HMAC signatures [RFC]. (Described [here](https://developer.github.com/webhooks/securing/) on GitHub, and specified [here](https://pubsubhubbub.github.io/PubSubHubbub/pubsubhubbub-core-0.4.html#authednotify)).
+There are several strategies to not just anyone POST data to your endpoint. You could for example setup IP protection, or white-lists, or you could simply check a signature that is contained in the message. You could also do all of these things.
+
+It is simple to verify the HMAC signature contained in the event [RFC3174]. (Described [here](https://developer.github.com/webhooks/securing/) on GitHub, and specified [here](https://pubsubhubbub.github.io/PubSubHubbub/pubsubhubbub-core-0.4.html#authednotify)).
 
 HMAC signatures only ensure 'authenticity' that the sender of the message is in fact the expected sender of the message (i.e. the service that your registered your webhook with).
 
-**Note:** HMAC signatures do not encrypt the message. The message remains in plain text, so to maintain 'confidentiality', your endpoints *should* always be secured with HTTPS.
+**WARNING:** HMAC signatures do not encrypt the message or provide any 'confidentiality'. The message remains in plain text, therefore your endpoints *should* always be secured with HTTPS.
 
 The basic process for adding this protection is:
 

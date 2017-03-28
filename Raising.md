@@ -20,3 +20,23 @@ internal class HelloService : Service
 ```
 
 The `data` that you publish with the `eventName` can be any POCO/DTO or none.
+
+In this case the following event would be sent to a subscriber:
+
+```
+POST http://asubscriber/hello HTTP/1.1
+Accept: application/json
+User-Agent: ServiceStack .NET Client 4.56
+Accept-Encoding: gzip,deflate
+X-Webhook-Delivery: 7a6224aad9c8400fb0a70b8a71262400
+X-Webhook-Event: hello
+Content-Type: application/json
+Host: asubscriber
+Content-Length: 26
+Expect: 100-continue
+Proxy-Connection: Keep-Alive
+
+{
+    "Text": "I said hello"
+}
+```

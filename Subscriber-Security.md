@@ -56,7 +56,7 @@ Assume you have exposed a ServiceStack service as your subscriber service to rec
 It might look like this:
 
 ```
-internal class MyService : Service
+internal class MySubscriber : Service
 {
     public void Post(HelloDto request)
     {

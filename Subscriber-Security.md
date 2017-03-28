@@ -19,7 +19,7 @@ Proxy-Connection: Keep-Alive
 }
 ```
 
-The subscriber receives this request, and would normally return a '200 - OK' response.
+The subscriber receives this event, and would normally return a '200 - OK', '201 - Created', '202 - Accepted' or '204 - No Content' response.
 
 ## The Threat
 

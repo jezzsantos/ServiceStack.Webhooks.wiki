@@ -110,6 +110,6 @@ Notice that the incoming message also includes a `X-Webhook-Delivery` and `X-Web
 
 The `X-Webhook-Event` value is the name of the event that was raised.
 
-The `X-Webhook-Delivery` value can be used (for example) as a unique identifier to prevent replay attacks.
+The `X-Webhook-Delivery` value can be used as a unique identifier (or correlation ID) and for example, used to prevent replay attacks.
 
 The `X-Hub-Signature` header is described in [[Subscriber Security]]

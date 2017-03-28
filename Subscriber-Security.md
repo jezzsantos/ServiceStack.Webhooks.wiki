@@ -113,13 +113,13 @@ internal class MyService : Service
         var signature = Request.Headers[WebhookEventConstants.SecretSignatureHeaderName]; // "X-Hub-Signature"
         if (signature == null)
         {
-            // The signature was not present, ignore the event!
-            return;
+            // The signature was not present, throw or return!
+            throw new HttpError(HttpStatusCode.Unauthorized);
         }
         if (!Request.VerifySignature(signature, "YOURBASE64ENCODEDSECRET"))
         {
-            // This signature was invalid, ignore the event!
-            return;
+            // This signature was invalid, throw or return!
+            throw new HttpError(HttpStatusCode.Unauthorized);
         }
 
         // They said hello!

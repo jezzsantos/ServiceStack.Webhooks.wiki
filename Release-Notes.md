@@ -1,22 +1,22 @@
 # 1.10.0 (30/03/2017)
 
-# Improvements
+## Improvements
 
 * Add missing support for HMAC signatures so that subscribers can verify inbound events originated from the right services. Documentation for this feature is [[here|Subscriber-Security]]
 
-# Breaking Change
+## Breaking Change
 
 * Removed unused `IsInsecureSsl` from subscription registration
 
 # 1.9.1 (22/03/2017)
 
-# Fixes
+## Fixes
 
 * Fixed NullReferenceException raised when a delivery result is uploaded to the 'SubscriptionService' when the subscription no longer exists
 
 # 1.9.0 (16/03/2017)
 
-# Breaking changes
+## Breaking changes
 
 * Changed to `IEventSink.Write(WebhookEvent webhookEvent)` since the string dictionary was not being de-serialized correctly across processes, and changed `IEventServiceClient.Relay(SubscriptionRelayConfig subscription, WebhookEvent webhookEvent)` to follow
 

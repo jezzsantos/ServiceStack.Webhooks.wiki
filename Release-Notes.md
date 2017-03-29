@@ -1,3 +1,13 @@
+# 1.10.0 (30/03/2017)
+
+# Improvements
+
+* Add missing support for HMAC signatures so that subscribers can verify inbound events originated from the right services. Documentation for this feature is [[here|Subscriber-Security]]
+
+# Breaking Change
+
+* Removed unused `IsInsecureSsl` from subscription registration
+
 # 1.9.1 (22/03/2017)
 
 # Fixes

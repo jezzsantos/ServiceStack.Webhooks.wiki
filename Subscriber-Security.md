@@ -93,11 +93,17 @@ Proxy-Connection: Keep-Alive
 }
 ```
 
-Notice that the header `X-Hub-Signature` is now included in the request. This header **is only present** if your subscription has defined a 'secret'. The event headers and body are the same as it would be if you didn't define a 'secret'. The only difference is the presence of the `X-Hub-Signature` header.
+Notice that the header `X-Hub-Signature` is now included in the request. 
+
+This header **is only present** if your subscription has defined a 'secret'. The event headers and body are the same as it would be if you didn't define a 'secret'. The only difference is the presence of the `X-Hub-Signature` header.
 
 Now, to ensure that the event was raised from the service that you subscribed to, you need to calculate a signature for the event using your stored secret, and compare that signature to the signature included in the `X-Hub-Signature` header.
 
 If they match, you have authenticated the sender of the event. Otherwise, if it does not match, or no signature is present then someone else might has sent the event, and you should ignore it.
+
+You have a couple of options here for doing this verification in your subscriber service. Either do the verification manually in code or use the built-in authorization framework of ServiceStack (with the `AuthFeature`) to do it for you.
+
+### Manual Verification
 
 First install:
 
@@ -129,3 +135,32 @@ internal class MyService : Service
 ```
 
 **WARNING:** We recommend that you store the secret somewhere safe, because if an attacker can discover your secret, they can spoof the service that raises events to your endpoint and this security measure is compromised.
+
+### Automatic Verification
+
+First install:
+
+`Install-Package ServiceStack.Webhooks.Subscribers`
+
+Then add the new `HmacAuthProvider` to your `AuthFeature`.
+
+```
+public override void Configure(Container container)
+        {
+            Plugins.Add(new AuthFeature(() => new AuthUserSession(), new IAuthProvider[]
+            {
+                new HmacAuthProvider
+                {
+                    Secret = "yourbase64encodedsecret"
+                }
+            }));
+
+            Plugins.Add(new ValidationFeature());
+            Plugins.Add(new WebhookFeature());
+
+            // We need this filter to allow us to read the request body in IRequest.GetRawBody()
+            PreRequestFilters.Insert(0, (httpReq, httpRes) => { httpReq.UseBufferedStream = true; });
+        }
+```
+
+**IMPORTANT:** Make sure you decorate your request DTO or Service Operation with the `[Authenticate]` attribute too!

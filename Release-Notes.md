@@ -6,7 +6,7 @@
 
 # Breaking Change
 
-* Removed unused `IsInsecureSsl` from subscription registration in bb7fe1854007dbccd318127155ef95464e486d0c
+* Removed unused `IsInsecureSsl` from subscription registration
 
 # 1.9.1 (22/03/2017)
 

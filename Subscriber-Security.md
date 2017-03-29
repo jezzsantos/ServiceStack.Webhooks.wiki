@@ -105,11 +105,21 @@ You have a couple of options here for doing this verification in your subscriber
 
 ### Manual Verification
 
-First install:
+First:
 
 `Install-Package ServiceStack.Webhooks.Interfaces`
 
-Then check the signature like this:
+Then in your AppHost you need to register this special PreRequestFilter.
+
+```
+    public override void Configure(Container container)
+    {
+        // We need this filter to allow us to read the request body in IRequest.GetRawBody()
+        PreRequestFilters.Insert(0, (httpReq, httpRes) => { httpReq.UseBufferedStream = true; });
+    }
+```
+
+Then check the signature in your service operations manually like this:
 
 ```
 internal class MyService : Service
@@ -138,25 +148,24 @@ internal class MyService : Service
 
 ### Automatic Verification
 
-First install:
+First:
 
 `Install-Package ServiceStack.Webhooks.Subscribers`
 
-Then add the new `HmacAuthProvider` to your `AuthFeature`.
+Then add the new `HmacAuthProvider` to your `AuthFeature`, and add the special PreRequestFilter.
 
 ```
-public override void Configure(Container container)
+        public override void Configure(Container container)
         {
             Plugins.Add(new AuthFeature(() => new AuthUserSession(), new IAuthProvider[]
             {
+                // Any other providers you might need
+
                 new HmacAuthProvider
                 {
                     Secret = "yourbase64encodedsecret"
                 }
             }));
-
-            Plugins.Add(new ValidationFeature());
-            Plugins.Add(new WebhookFeature());
 
             // We need this filter to allow us to read the request body in IRequest.GetRawBody()
             PreRequestFilters.Insert(0, (httpReq, httpRes) => { httpReq.UseBufferedStream = true; });
@@ -164,3 +173,5 @@ public override void Configure(Container container)
 ```
 
 **IMPORTANT:** Make sure you decorate your request DTO or Service Operation with the `[Authenticate]` attribute too!
+
+**WARNING:** We recommend that you store the secret somewhere safe, because if an attacker can discover your secret, they can spoof the service that raises events to your endpoint and this security measure is compromised.

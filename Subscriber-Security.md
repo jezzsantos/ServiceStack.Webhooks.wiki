@@ -163,7 +163,9 @@ Then add the new `HmacAuthProvider` to your `AuthFeature`, and add the special P
 
                 new HmacAuthProvider
                 {
-                    Secret = "yourbase64encodedsecret"
+                    Secret = "yourbase64encodedsecret",
+                    // OR for dynamic values looked up from a service, or based upon the name of the event:
+                    //OnGetSecret = (request, name) => LookupSecret(name)
                 }
             }));
 

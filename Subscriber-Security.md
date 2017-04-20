@@ -31,7 +31,7 @@ There are several strategies to not just anyone POST data to your endpoint. You 
 
 It is simple to verify the HMAC signature contained in the event [RFC3174]. (Described [here](https://developer.github.com/webhooks/securing/) on GitHub, and specified [here](https://pubsubhubbub.github.io/PubSubHubbub/pubsubhubbub-core-0.4.html#authednotify)).
 
-HMAC signatures only ensure 'authenticity' that the sender of the message is in fact the expected sender of the message (i.e. the service that your registered your webhook with).
+**HMAC signatures only ensure 'authenticity' that the sender of the message is in fact the expected sender of the message** (i.e. the service that your registered your webhook with).
 
 **WARNING:** HMAC signatures do not encrypt the message or provide any 'confidentiality'. The message remains in plain text, therefore your endpoints *should* always be secured with HTTPS.
 
@@ -119,6 +119,8 @@ Then in your AppHost you need to register this special PreRequestFilter.
     }
 ```
 
+**Note:** Adding this filter has implications for all the operations in your service. See [this forum post](https://forums.servicestack.net/t/prerequestfilter-and-limiting-custom-code/3855) on the side-effects of this filter, and suggestion to minimize them.
+
 Then check the signature in your service operations manually like this:
 
 ```
@@ -173,6 +175,8 @@ Then add the new `HmacAuthProvider` to your `AuthFeature`, and add the special P
             PreRequestFilters.Insert(0, (httpReq, httpRes) => { httpReq.UseBufferedStream = true; });
         }
 ```
+
+**Note:** Adding this filter has implications for all the operations in your service. See [this forum post](https://forums.servicestack.net/t/prerequestfilter-and-limiting-custom-code/3855) on the side-effects of this filter, and suggestion to minimize them.
 
 **IMPORTANT:** Make sure you decorate your request DTO or Service Operation with the `[Authenticate]` attribute too!
 

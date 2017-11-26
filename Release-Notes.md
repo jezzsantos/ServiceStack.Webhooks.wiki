@@ -1,3 +1,9 @@
+# 1.10.3 (26/11/2017)
+
+## Improvements
+
+* Added `IWebhooks.PublishFilter` handler for globally augmenting raised events. (for example, in multi-tenancy scenarios)
+
 # 1.10.0 - 1.10.2 (30/03/2017)
 
 ## Improvements

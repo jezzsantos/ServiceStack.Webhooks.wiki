@@ -53,6 +53,13 @@ public override void Configure(Container container)
 * Configure a `ISubscriptionStore` with one that is more appropriate to more persistent storage, like an OrmLiteStore or RedisStore, or a stores subscriptions using a database of your choice. **WARNING:** If you don't do this, and you continue to use the built-in `MemorySubscriptionStore` your subscriptions will be lost when your AppHost is restarted.
 * (Optional) Consider configuring a `IEventSink` with one that introduces some buffering and asynchronicity between raising events and relaying (POSTing) them to registered subscribers, like an Trigger, Queue, Bus-based implementation of your choice. **WARNING:** If you don't do this, and you continue to use the built-in `AppHostEventSink` your subscribers will be notified in the same thread that you raised the event, which will significantly slow down your services. 
 
+The following properties are also configurable on the `WebhookFeature`:
+
+* `IncludeSubscriptionService` - (boolean) whether to register the `ISubscriptionService`, and all of its dependencies in this service. By default `true`.
+* `SecureRelayRoles` - (array of string) these are a list of delimited roles that have access to call the following routes: `GET /subscriptions/search` and `PUT /subscriptions/history`. By default `service`
+* `SecureSubscriberRoles` - (array of string) these are a list of delimited roles that have access to call the following routes: `GET /subscriptions`, `GET /subscriptions/{Id}`, `PUT /subscriptions/{Id}`, `POST /subscriptions` and `DELETE /subscriptions/{Id}`. By default `service`
+* `PublishEventFilter` - (delegate of WebhookEvent) - optional handler when any webhook event is raised by calling `IWebhooks.Publish()`. This delegate allows you to pre-process the event and add/change the event before it relayed to subscribers, for example in multi-tenanted scenarios. By default `null`.
+
 ## Subscription Service
 
 You can also customize several things about the 'Subscription Service'.

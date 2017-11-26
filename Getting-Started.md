@@ -55,10 +55,10 @@ public override void Configure(Container container)
 
 The following properties are also configurable on the `WebhookFeature`:
 
-* `IncludeSubscriptionService` - (boolean) whether to register the `ISubscriptionService`, and all of its dependencies in this service. By default `true`.
-* `SecureRelayRoles` - (array of string) these are a list of delimited roles that have access to call the following routes: `GET /subscriptions/search` and `PUT /subscriptions/history`. By default `service`
-* `SecureSubscriberRoles` - (array of string) these are a list of delimited roles that have access to call the following routes: `GET /subscriptions`, `GET /subscriptions/{Id}`, `PUT /subscriptions/{Id}`, `POST /subscriptions` and `DELETE /subscriptions/{Id}`. By default `service`
-* `PublishEventFilter` - (delegate of WebhookEvent) - optional handler when any webhook event is raised by calling `IWebhooks.Publish()`. This delegate allows you to pre-process the event and add/change the event before it relayed to subscribers, for example in multi-tenanted scenarios. By default `null`.
+* `IncludeSubscriptionService` - (bool) whether to register the `ISubscriptionService`, and all of its dependencies in this service. `true` by default .
+* `SecureRelayRoles` - (array of string) these are a list of delimited roles that have access to call the following routes: `GET /subscriptions/search` and `PUT /subscriptions/history`. `"service"` by default.
+* `SecureSubscriberRoles` - (array of string) these are a list of delimited roles that have access to call the following routes: `GET /subscriptions`, `GET /subscriptions/{Id}`, `PUT /subscriptions/{Id}`, `POST /subscriptions` and `DELETE /subscriptions/{Id}`. `"user"` by default.
+* `PublishEventFilter` - (delegate of WebhookEvent) - optional handler when any webhook event is raised by calling `IWebhooks.Publish()`. This delegate allows you to pre-process all events and add/change the event before it relayed to subscribers, for example in multi-tenanted scenarios. `null` by default.
 
 ## Subscription Service
 

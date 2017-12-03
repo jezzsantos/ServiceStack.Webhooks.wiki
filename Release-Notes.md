@@ -1,3 +1,9 @@
+# 1.10.5 (04/12/2017)
+
+## Improvements
+
+* Added `EventId` to delivery results
+
 # 1.10.3/1.10.4 (03/12/2017)
 
 ## Improvements

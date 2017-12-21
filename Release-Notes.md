@@ -1,3 +1,9 @@
+# 1.10.7 (21/12/2017)
+
+## Improvements
+
+* Set the `ReuseScope` for registering the `IWebhooks` and `ICurrentCaller` dependencies.
+
 # 1.10.5 (04/12/2017)
 
 ## Improvements

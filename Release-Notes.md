@@ -1,3 +1,9 @@
+# 1.10.9 (26/01/2018)
+
+# Improvements
+
+* Some new logging statements for tracing raised events through the pipeline.
+
 # 1.10.7 (21/12/2017)
 
 ## Improvements

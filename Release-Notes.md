@@ -1,3 +1,9 @@
+# 1.11.0 (10/08/2018)
+
+# Improvements
+
+* Upgraded to ServiceStack 4.5.14.
+
 # 1.10.9 (26/01/2018)
 
 # Improvements

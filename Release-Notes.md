@@ -1,3 +1,10 @@
+# 2.0.0 (03/11/2018)
+
+# Improvements
+
+* Upgraded to .NET 4.6.2
+* Upgraded to ServiceStack 5.4.0.
+
 # 1.11.0 (10/08/2018)
 
 # Improvements

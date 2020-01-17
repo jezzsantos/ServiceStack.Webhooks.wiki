@@ -4,6 +4,12 @@
 
 * Upgraded to .NET 4.7.2 and .NetStandard 2.0
 
+# 2.1.1 (27/08/2018)
+
+## Improvements
+
+* Improved secure route detection for applying RBAC to correct service routes.
+
 # 2.0.1 (04/08/2018)
 
 ## Improvements

@@ -1,6 +1,18 @@
+# 3.0.0 (18/01/2020)
+
+## Improvements
+
+* Upgraded to .NET 4.7.2 and .NetStandard 2.0
+
+# 2.0.1 (04/08/2018)
+
+## Improvements
+
+* Upgraded to ServiceStack 5.5.0.
+
 # 2.0.0 (03/11/2018)
 
-# Improvements
+## Improvements
 
 * Upgraded to .NET 4.6.2
 * Upgraded to ServiceStack 5.4.0.
